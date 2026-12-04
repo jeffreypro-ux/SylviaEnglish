@@ -177,6 +177,77 @@ footer{text-align:center;color:#a5a5bd;font-size:12.5px;padding:26px 16px 40px}
   .lcard{align-items:flex-start}.lnum{width:48px;height:48px;font-size:20px;border-radius:12px}
   .bubble{max-width:92%}
 }
+
+/* ===== 粉紫新主题(参考学生 Studio 风格,移动端优先) ===== */
+:root{
+  --purple:#6f5bf5; --purple-dark:#5a48e0; --purple-light:#efecff;
+  --ink:#2b2b3f; --sub:#8a8aa0; --line:#eceaf6;
+  --orange:#ff8a5c; --green:#2fbf8f;
+  --shadow:0 6px 22px rgba(111,91,245,.10); --shadow-lg:0 16px 44px rgba(111,91,245,.16);
+}
+body{background:linear-gradient(160deg,#fdeee7 0%,#f6effe 45%,#edf0ff 100%);background-attachment:fixed;min-height:100vh}
+header{background:rgba(255,255,255,.72);backdrop-filter:blur(14px)}
+.nav{background:#fff;border-radius:99px;padding:5px;box-shadow:var(--shadow);gap:2px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}
+.nav::-webkit-scrollbar{display:none}
+.logo{margin-right:8px;flex:none}
+.nav a.nl{flex:none;border-radius:99px;padding:8px 15px;white-space:nowrap;color:var(--sub)}
+.nav a.nl.on,.nav a.nl:hover{background:var(--purple-light);color:var(--purple)}
+main{max-width:640px}
+.logo .mark{background:linear-gradient(135deg,#ff9a7a,#6f5bf5);border-radius:12px}
+.hero{background:transparent;box-shadow:none;color:var(--ink);padding:34px 10px 26px;text-align:center}
+.hero::after{display:none}
+.hero h1{font-size:34px;font-weight:900;background:linear-gradient(95deg,#6f5bf5 10%,#c66bf0 55%,#ff7ea8 95%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent;letter-spacing:1px}
+.hero p{margin:12px auto 0;color:var(--sub)}
+.stats{justify-content:center;margin-top:22px}
+.stat{background:rgba(255,255,255,.85);border:none;color:var(--sub);box-shadow:var(--shadow);border-radius:99px;padding:8px 16px}
+.stat b{color:var(--purple);display:inline;font-size:18px;margin-right:2px}
+.lcard,.lhead,.section,.setcard,.help,.tcard,.mcard,.vcard{border-radius:22px}
+.lcard{background:rgba(255,255,255,.92)}
+.lnum{background:linear-gradient(135deg,#efecff,#ffeef6);color:var(--purple)}
+.lcard:hover{transform:translateY(-2px)}
+.tag{background:var(--purple-light);color:var(--purple)}
+.btn{border-radius:99px;padding:12px 26px;box-shadow:0 6px 16px rgba(111,91,245,.28)}
+.btn:hover{transform:translateY(-1px)}
+.btn.gray{box-shadow:none}
+.chip{border-radius:99px}
+.section h2{border-left-color:var(--purple)}
+.hero .btn{box-shadow:0 8px 22px rgba(111,91,245,.32)}
+.backlink{display:inline-block;background:rgba(255,255,255,.8);padding:6px 14px;border-radius:99px;font-size:13px}
+
+/* 课程页内嵌本课生词(紧凑卡片) */
+.lwgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.lwcard{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:11px 12px}
+.lwtop{display:flex;align-items:center;gap:6px}
+.lwword{font-size:15.5px;font-weight:800}
+.lwphon{font-size:11.5px;color:var(--sub);margin:2px 0}
+.lwmean{font-size:12.5px;color:var(--sub);line-height:1.55}
+
+/* 猜词挑战 */
+.gcard{border-radius:18px;min-height:200px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:linear-gradient(150deg,#f5f1ff,#fdf0f6);border:1px solid var(--line);margin-bottom:6px}
+.gface{width:100%}
+.gq-mean{font-size:21px;font-weight:800;margin-bottom:8px}
+.gq-sub{font-size:12.5px;color:var(--sub);margin-bottom:16px}
+.gbar{height:7px;background:#e7e2f7;border-radius:99px;overflow:hidden;max-width:240px;margin:0 auto}
+.gbar-in{height:100%;width:100%;background:linear-gradient(90deg,#6f5bf5,#ff7ea8);border-radius:99px}
+.ga-word{font-size:32px;font-weight:900}
+.ga-phon{color:var(--sub);font-size:14px;margin:4px 0}
+.ga-mean{font-size:13.5px;color:var(--sub);margin-top:8px}
+
+@media(max-width:640px){
+  main{padding:16px 14px 90px}
+  .nav{padding:4px}
+  .nav a.nl{padding:7px 12px;font-size:13px}
+  .hero{padding:24px 6px 18px}
+  .hero h1{font-size:27px}
+  .hero p{font-size:13.5px}
+  .lcard{padding:16px;gap:12px}
+  .sec-title{font-size:16.5px}
+  .section{padding:18px 16px;border-radius:20px}
+  .dial{width:168px;height:168px}
+  .dial .num{font-size:38px}
+  .lwgrid{grid-template-columns:repeat(2,1fr)}
+}
+
 </style>
 <base target="_blank">
 </head>
@@ -630,127 +701,127 @@ const LESSONS = [
 
 /* 生词数据:w 单词 p 音标 m 释义 e 例句 c 例句中文 */
 const WORDS = [
-  { w:"free talk", p:"/friː tɔːk/", m:"n. 即兴对话;自由交谈", e:"My free talk needs improvement.", c:"我的即兴对话需要提升。" },
-  { w:"describe", p:"/dɪˈskraɪb/", m:"v. 描述;形容", e:"Can you describe this picture?", c:"你能描述一下这张图吗?" },
-  { w:"detail", p:"/ˈdiːteɪl/", m:"n. 细节", e:"I cannot describe more details.", c:"我说不出更多细节。" },
-  { w:"sense", p:"/sens/", m:"n. 感官;感觉(the five senses 五感)", e:"Use your senses to describe things.", c:"用你的感官去描述事物。" },
-  { w:"sight", p:"/saɪt/", m:"n. 视觉;景象", e:"The sight of the sea makes me calm.", c:"看到大海让我平静。" },
-  { w:"fresh", p:"/freʃ/", m:"adj. 清新的;新鲜的", e:"The air in the mountains smells fresh.", c:"山里的空气闻起来很清新。" },
-  { w:"stinky", p:"/ˈstɪŋki/", m:"adj. 臭的(口语,语气重)", e:"You smell so stinky, get out!", c:"你臭死了,快出去!" },
-  { w:"fragrant", p:"/ˈfreɪɡrənt/", m:"adj. 芬芳的(较文雅,日常口语少用)", e:"The flowers are fragrant.", c:"这些花很芬芳。" },
-  { w:"bitter", p:"/ˈbɪtə(r)/", m:"adj. 苦的", e:"It tastes sweet and a little bitter.", c:"它甜甜的,带一点苦。" },
-  { w:"professional", p:"/prəˈfeʃənl/", m:"adj. 专业的", e:"They look so professional and happy.", c:"他们看起来既专业又开心。" },
-  { w:"photographer", p:"/fəˈtɒɡrəfə(r)/", m:"n. 摄影师", e:"There are some photographers on the set.", c:"片场有几位摄影师。" },
-  { w:"director", p:"/dəˈrektə(r)/", m:"n. 导演", e:"The director is making a movie.", c:"导演正在拍电影。" },
-  { w:"barista", p:"/bəˈriːstə/", m:"n. 咖啡师", e:"The barista is making the coffee.", c:"咖啡师正在做咖啡。" },
-  { w:"latte art", p:"/ˈlɑːteɪ ɑːt/", m:"n. 咖啡拉花", e:"There is a flower picture in the coffee — beautiful latte art.", c:"咖啡上有一朵花,拉花真漂亮。" },
-  { w:"refresh", p:"/rɪˈfreʃ/", m:"v. 提神;使恢复精神", e:"It helps me to refresh in the morning.", c:"它帮我早上提神。" },
-  { w:"efficiency", p:"/ɪˈfɪʃnsi/", m:"n. 效率", e:"Coffee increases my work efficiency.", c:"咖啡提升我的工作效率。" },
-  { w:"vibe", p:"/vaɪb/", m:"n. 氛围(口语,= atmosphere)", e:"I just went there to enjoy the vibe.", c:"我只是去感受一下氛围。" },
-  { w:"dress up", p:"/dres ʌp/", m:"phr. 扮装;盛装打扮(万圣节 cosplay)", e:"I didn't dress up for the party.", c:"我没有为派对扮装。" },
-  { w:"interview", p:"/ˈɪntəvjuː/", m:"n./v. 面试;采访", e:"I got an interview last week.", c:"我上周参加了一个面试。" },
-  { w:"preference", p:"/ˈprefrəns/", m:"n. 偏好;喜好", e:"Advertisements can change people's preferences.", c:"广告能改变人们的偏好。" },
-  { w:"reality show", p:"/riˈæləti ʃəʊ/", m:"n. 真人秀;综艺节目", e:"I like watching reality shows.", c:"我喜欢看综艺节目。" },
-  { w:"addicted", p:"/əˈdɪktɪd/", m:"adj. 上瘾的;沉迷的(get addicted to doing)", e:"It's easy to get addicted to watching reality shows.", c:"看综艺很容易上头。" },
-  { w:"character", p:"/ˈkærəktə(r)/", m:"n. 人物;角色;性格", e:"Running Man has many famous actors and interesting characters.", c:"《跑男》有很多知名演员和有趣的角色。" },
-  { w:"personality", p:"/ˌpɜːsəˈnæləti/", m:"n. 个性;性格", e:"I am an outgoing person — that's my personality.", c:"我是个外向的人,这就是我的性格。" },
-  { w:"relatively", p:"/ˈrelətɪvli/", m:"adv. 相对地(relatively speaking 相对来说)", e:"Relatively speaking, crowded places are safer.", c:"相对来说,人多的地方更安全。" },
-  { w:"texture", p:"/ˈtekstʃə(r)/", m:"n. 口感;质地", e:"I don't like the texture of rice.", c:"我不喜欢米饭的口感。" },
-  { w:"advertisement", p:"/ədˈvɜːtɪsmənt/", m:"n. 广告", e:"Advertisements show up around our lives.", c:"广告围绕我们的生活出现。" },
-  { w:"fixed", p:"/fɪkst/", m:"adj. 固定的(fixed idea 固有想法)", e:"People have their fixed ideas and habits.", c:"人们有自己固有的想法和习惯。" },
-  { w:"guide", p:"/ɡaɪd/", m:"v. 引导;指导(guide sb to do sth)", e:"Ads can guide people to make different decisions.", c:"广告能引导人们做出不同的决定。" },
-  { w:"facilitate", p:"/fəˈsɪlɪteɪ/", m:"v. 促进;使便利(正式)", e:"Good tools facilitate our work.", c:"好工具能促进我们的工作。" },
-  { w:"judgement", p:"/ˈdʒʌdʒmənt/", m:"n. 判断力;判断(have one's own judgement)", e:"People have their own judgement about ads.", c:"人们对广告有自己的判断。" },
-  { w:"show up", p:"/ʃəʊ ʌp/", m:"phr. 出现;露面", e:"Ads show up around my life.", c:"广告在我的生活中到处出现。" },
-  { w:"a sense of", p:"/ə sens əv/", m:"phr. 一种……的感觉(a sense of newness 新鲜感)", e:"Traveling gives me a sense of newness.", c:"旅行给我一种新鲜感。" },
-  { w:"prefer", p:"/prɪˈfɜː(r)/", m:"v. 更喜欢(prefer A to B 比起B更喜欢A)", e:"I prefer reality shows to movies.", c:"比起电影,我更喜欢综艺。" },
-  { w:"mainly", p:"/ˈmeɪnli/", m:"adv. 主要地(mainly because 主要是因为)", e:"I like it, mainly because it's so funny.", c:"我喜欢它,主要是因为它很好笑。" },
-  { w:"in a rush", p:"/ɪn ə rʌʃ/", m:"phr. 匆忙;赶时间", e:"I'm in a rush to get to work.", c:"我赶着去上班。" },
-  { w:"overtime", p:"/ˈəʊvətaɪm/", m:"n. 加班(have overtime / work overtime)", e:"I have overtime again today.", c:"我今天又加班。" },
-  { w:"traffic jam", p:"/ˈtræfɪk dʒæm/", m:"n. 堵车;交通堵塞", e:"I was late because of the traffic jam.", c:"因为堵车我迟到了。" },
-  { w:"presentation", p:"/ˌpreznˈteɪʃn/", m:"n. 演讲;工作汇报(give a presentation)", e:"I gave a presentation to my clients.", c:"我给客户做了一场汇报。" },
-  { w:"client", p:"/ˈklaɪənt/", m:"n. 客户(≈ customer)", e:"I need to meet my clients this afternoon.", c:"我今天下午要见客户。" },
-  { w:"confident", p:"/ˈkɒnfɪdənt/", m:"adj. 自信的(be confident about)", e:"I am so confident about data explanation.", c:"我对数据讲解很有自信。" },
-  { w:"when it comes to", p:"/wen ɪt kʌmz tuː/", m:"phr. 当谈到;当涉及到", e:"Especially when it comes to data.", c:"尤其是谈到数据的时候。" },
-  { w:"explanation", p:"/ˌekspləˈneɪʃn/", m:"n. 解释;说明(explain v.)", e:"My explanation of the data was clear.", c:"我对数据的讲解很清楚。" },
-  { w:"networking", p:"/ˈnetwɜːkɪŋ/", m:"n. 人脉拓展;社交(a networking tool 社交工具)", e:"LinkedIn is a powerful networking tool.", c:"领英是一个强大的职场社交工具。" },
-  { w:"employee", p:"/ɪmˈplɔɪiː/", m:"n. 雇员;员工(employer 雇主)", e:"Whether you're an employee or a freelancer.", c:"无论你是雇员还是自由职业者。" },
-  { w:"freelancer", p:"/ˈfriːlɑːnsə(r)/", m:"n. 自由职业者", e:"She works as a freelancer.", c:"她做自由职业。" },
-  { w:"opening line", p:"/ˈəʊpnɪŋ laɪn/", m:"n. 开场白", e:"You know the feeling of... is a great opening line.", c:"『你知道那种……感觉吗』是很好的开场白。" },
-  { w:"unforgettable", p:"/ˌʌnfəˈɡetəbl/", m:"adj. 难忘的", e:"It was an unforgettable trip.", c:"那是一次难忘的旅行。" },
-  { w:"narrative", p:"/ˈnærətɪv/", m:"n. 叙事;讲故事", e:"Narrative skill matters in presentations too.", c:"叙事能力在汇报中同样重要。" },
-  { w:"conflict", p:"/ˈkɒnflɪkt/", m:"n. 冲突;(故事里的)意外", e:"Every good story needs a conflict.", c:"每个好故事都需要一个冲突。" },
-  { w:"initially", p:"/ɪˈnɪʃəli/", m:"adv. 起初;一开始(≈ at first,更地道)", e:"Initially, I didn't know it would snow.", c:"起初,我不知道会下雪。" },
-  { w:"surprisingly", p:"/səˈpraɪzɪŋli/", m:"adv. 出人意料地", e:"Surprisingly, the train had some trouble.", c:"出人意料的是,火车出了故障。" },
-  { w:"luckily", p:"/ˈlʌkɪli/", m:"adv. 幸运的是", e:"Luckily, we didn't need to pay again.", c:"幸运的是,我们不用再付一次钱。" },
-  { w:"gradually", p:"/ˈɡrædʒuəli/", m:"adv. 渐渐地;逐步地", e:"Gradually, I got used to it.", c:"渐渐地,我习惯了。" },
-  { w:"that's why", p:"/ðæts waɪ/", m:"phr. 这就是为什么……(叙事收尾)", e:"That's why I think this trip is unforgettable.", c:"这就是为什么我觉得这次旅行难忘。" },
-  { w:"whether you like it or not", p:"/ˌweðə juː ˈlaɪk ɪt ɔː ˈnɒt/", m:"phr. 不管你喜欢与否", e:"Whether you like it or not, you need to finish the job.", c:"不管喜不喜欢,你都得把活干完。" },
-  { w:"wedding", p:"/ˈwedɪŋ/", m:"n. 婚礼(wedding party 婚宴)", e:"I went to my friend's wedding last weekend.", c:"我上周末参加了朋友的婚礼。" },
-  { w:"lawn wedding", p:"/lɔːn ˈwedɪŋ/", m:"n. 草坪婚礼", e:"They had a romantic lawn wedding.", c:"他们办了一场浪漫的草坪婚礼。" },
-  { w:"admire", p:"/ədˈmaɪə(r)/", m:"v. 欣赏;钦佩", e:"I really admire her.", c:"我真的很欣赏她。" },
-  { w:"mistress", p:"/ˈmɪstrəs/", m:"n. 情人;小三(正式说法)", e:"He has a mistress.", c:"他有个情人(小三)。" },
-  { w:"affair", p:"/əˈfeə(r)/", m:"n. 婚外情;风流韵事(have an affair)", e:"He had an affair and left the company.", c:"他出了婚外情,离开了公司。" },
-  { w:"cheat on", p:"/tʃiːt ɒn/", m:"phr. 对……不忠(cheat on his wife)", e:"He cheated on his wife.", c:"他背叛了妻子。" },
-  { w:"dependable", p:"/dɪˈpendəbl/", m:"adj. 可靠的;靠得住的(≈ reliable)", e:"She is smart and dependable.", c:"她聪明又可靠。" },
-  { w:"suggestion", p:"/səˈdʒestʃən/", m:"n. 建议(give me suggestions)", e:"She always gives me suggestions.", c:"她总给我建议。" },
-  { w:"colleague", p:"/ˈkɒliːɡ/", m:"n. 同事", e:"He is friendly with every colleague.", c:"他对每个同事都很友好。" },
-  { w:"although", p:"/ɔːlˈðəʊ/", m:"conj. 虽然(⚠ 不与 but 连用)", e:"Although his voice is loud, he is kind.", c:"虽然他嗓门大,但他人很好。" },
-  { w:"criticize", p:"/ˈkrɪtɪsaɪz/", m:"v. 批评(criticism n. 批评)", e:"She didn't criticize me at all.", c:"她完全没有批评我。" },
-  { w:"accuse", p:"/əˈkjuːz/", m:"v. 指责;指控(accuse sb of sth)", e:"She didn't accuse me of anything.", c:"她没有指责我任何事。" },
-  { w:"blame", p:"/bleɪm/", m:"v. 责怪(blame sb for sth)", e:"Don't blame me for that.", c:"别因为那件事怪我。" },
-  { w:"complaint", p:"/kəmˈpleɪnt/", m:"n. 投诉;抱怨(complain v.)", e:"A customer made a complaint about our delivery.", c:"有客户投诉我们的交付。" },
-  { w:"analyze", p:"/ˈænəlaɪz/", m:"v. 分析(≈ analyse)", e:"She helped me analyze the problem.", c:"她帮我分析了问题。" },
-  { w:"appease", p:"/əˈpiːz/", m:"v. 安抚;平息", e:"She helped me appease the customer.", c:"她帮我安抚了客户。" },
-  { w:"mean", p:"/miːn/", m:"adj. 刻薄的;凶的(口语)", e:"I thought she was mean before.", c:"我以前觉得她很凶。" },
-  { w:"conceited", p:"/kənˈsiːtɪd/", m:"adj. 自负的(≈ overconfident 过于自信的)", e:"She is a little conceited.", c:"她有点自负。" },
-  { w:"personality", p:"/ˌpɜːsəˈnæləti/", m:"n. 性格;个性", e:"I don't want to copy this personality.", c:"我不想复制这种性格。" },
-  { w:"previous", p:"/ˈpriːviəs/", m:"adj. 之前的;上一个的(my previous leader)", e:"Rachel is my previous leader.", c:"Rachel 是我之前的领导。" },
-  { w:"communication skills", p:"/kəˌmjuːnɪˈkeɪʃn skɪlz/", m:"phr. 沟通技巧(≈ high EQ)", e:"She has great communication skills.", c:"她沟通能力很强。" },
-  { w:"critical thinking", p:"/ˈkrɪtɪkl ˈθɪŋkɪŋ/", m:"n. 批判性思维(客观多角度思考)", e:"We need critical thinking to discuss this topic.", c:"讨论这个话题需要批判性思维。" },
-  { w:"objective", p:"/əbˈdʒektɪv/", m:"adj. 客观的(↔ subjective 主观的)", e:"Let's look at this issue objectively.", c:"我们客观地看这个问题。" },
-  { w:"personally", p:"/ˈpɜːsənəli/", m:"adv. 就我个人而言(Personally, I think...)", e:"Personally, I think we should reply.", c:"就我个人而言,我认为应该回。" },
-  { w:"overall", p:"/ˌəʊvərˈɔːl/", m:"adv. 总的来说(Overall, I'd say...)", e:"Overall, I'd say it depends on the situation.", c:"总的来说,我认为要看具体情况。" },
-  { w:"put yourself in someone's shoes", p:"/pʊt jɔːˈself ɪn ˈsuːm wʌnz ʃuːz/", m:"phr. 换位思考", e:"Put yourself in my shoes — you'd reply too.", c:"换位思考一下,你也会回的。" },
-  { w:"reply to", p:"/rɪˈplaɪ tuː/", m:"phr. 回复(reply to messages)", e:"Should we reply to work messages after hours?", c:"下班后该回工作消息吗?" },
-  { w:"emergency", p:"/ɪˈmɜːdʒənsi/", m:"n. 紧急情况", e:"Sometimes there are emergencies with customers.", c:"有时客户那边会有紧急情况。" },
-  { w:"balance", p:"/ˈbæləns/", m:"v./n. 平衡(balance work and life)", e:"They want to balance work and life.", c:"他们想要平衡工作与生活。" },
-  { w:"ignore", p:"/ɪɡˈnɔː(r)/", m:"v. 忽略;不理会", e:"Ignore the rest until tomorrow morning.", c:"剩下的先不理,明天早上再说。" },
-  { w:"cooperate", p:"/kəʊˈɒpəreɪt/", m:"v. 合作(cooperate with sb)", e:"Quick replies help me cooperate with customers.", c:"及时回复有助于我和客户合作。" },
-  { w:"satisfaction", p:"/ˌsætɪsˈfækʃn/", m:"n. 满意(customer satisfaction 客户满意度)", e:"I need to keep customer satisfaction high.", c:"我要保持客户满意度。" },
-  { w:"delivery", p:"/dɪˈlɪvəri/", m:"n. 交付;送货", e:"I supervise the delivery of every project.", c:"我监督每个项目的交付。" },
-  { w:"supervise", p:"/ˈsuːpəvaɪz/", m:"v. 监督(supervisor n. 主管)", e:"I need to supervise the whole process.", c:"我需要监督整个流程。" },
-  { w:"exhibition", p:"/ˌeksɪˈbɪʃn/", m:"n. 展会;展览", e:"The company doesn't attend exhibitions this year.", c:"公司今年不参展。" },
-  { w:"maintain", p:"/meɪnˈteɪn/", m:"v. 维护;维持(maintain old customers 维护老客户)", e:"We maintain many old customers.", c:"我们维护着很多老客户。" },
-  { w:"mindset", p:"/ˈmaɪndset/", m:"n. 心态;思维模式", e:"You have a good mindset.", c:"你心态很好。" },
-  { w:"advantage", p:"/ədˈvɑːntɪdʒ/", m:"n. 优势;优点(↔ disadvantage 缺点)", e:"Know your advantage and maximize it.", c:"了解自己的优势并放大它。" },
-  { w:"maximize", p:"/ˈmæksɪmaɪz/", m:"v. 最大化;充分利用", e:"She maximized her advantage.", c:"她把自身优势发挥到最大。" },
-  { w:"makeup", p:"/ˈmeɪkʌp/", m:"n. 化妆;化妆品", e:"She is very good at makeup.", c:"她很擅长化妆。" },
-  { w:"outfit", p:"/ˈaʊtfɪt/", m:"n. 穿搭;全套服装", e:"Her outfits are always stylish.", c:"她的穿搭一直很时髦。" },
-  { w:"optimistic", p:"/ˌɒptɪˈmɪstɪk/", m:"adj. 乐观的(≈ positive)", e:"She is always so optimistic.", c:"她一直都很乐观。" },
-  { w:"marry", p:"/ˈmæri/", m:"v. 与……结婚(直接接人,⚠ 不加 with)", e:"She married a rich man.", c:"她嫁给了一个有钱人。" },
-  { w:"scratch", p:"/skrætʃ/", m:"v. 抓;挠(scratched by a cat 被猫抓)", e:"I got scratched by a cat last week.", c:"我上周被猫抓了。" },
-  { w:"vaccine", p:"/ˈvæksiːn/", m:"n. 疫苗", e:"I went to the hospital for the vaccine.", c:"我去医院打了疫苗。" },
-  { w:"summary", p:"/ˈsʌməri/", m:"n. 总结;概要(make a summary)", e:"Let me make a summary of my year.", c:"我来总结一下这一年。" },
-  { w:"expect", p:"/ɪkˈspekt/", m:"v. 预料;期待(I didn't expect that...)", e:"I didn't expect to visit so many countries.", c:"我没想到能去这么多国家。" },
-  { w:"visa", p:"/ˈviːzə/", m:"n. 签证(UK visa 英国签证)", e:"I'm preparing for my UK visa.", c:"我在准备英国签证。" },
-  { w:"assign", p:"/əˈsaɪn/", m:"v. 分配(assign work to sb)", e:"I will assign the work to them.", c:"我会把工作分配给他们。" },
-  { w:"management", p:"/ˈmænɪdʒmənt/", m:"n. 管理(optimize the management 优化管理)", e:"We need to optimize the management.", c:"我们需要优化管理。" },
-  { w:"optimize", p:"/ˈɒptɪmaɪz/", m:"v. 优化(≈ improve)", e:"Let's optimize the rules.", c:"我们来优化一下规则。" },
-  { w:"award", p:"/əˈwɔːd/", m:"n. 奖项;奖赏(receive an award)", e:"She received the Artist of the Year award.", c:"她拿到了年度最佳艺人奖。" },
-  { w:"inspire", p:"/ɪnˈspaɪə(r)/", m:"v. 鼓舞;启发(be inspired by 受……启发)", e:"I was so inspired by her story.", c:"她的故事让我很受启发。" },
-  { w:"diligence", p:"/ˈdɪlɪdʒəns/", m:"n. 勤奋;用功(diligent adj.)", e:"I was inspired by her diligence.", c:"她的勤奋激励了我。" },
-  { w:"luxury", p:"/ˈlʌkʃəri/", m:"n. 奢侈;享受(have the luxury of doing 有幸做)", e:"I had the luxury of spending a month in Japan.", c:"我有幸在日本待了一个月。" },
-  { w:"craft", p:"/krɑːft/", m:"n. 技艺;手艺(work at / hone your craft)", e:"She spent years working at her craft.", c:"她花了多年磨练技艺。" },
-  { w:"trial and error", p:"/ˈtraɪəl ənd ˈerə(r)/", m:"n. 反复试错(through trial and error)", e:"I learned it through trial and error.", c:"我靠反复试错学会的。" },
-  { w:"ambitious", p:"/æmˈbɪʃəs/", m:"adj. 有抱负的;有野心的", e:"She is an ambitious young woman.", c:"她是个有抱负的年轻人。" },
-  { w:"feedback", p:"/ˈfiːdbæk/", m:"n. 反馈(immediate feedback 即时反馈)", e:"You get feedback for everything you post.", c:"你发什么都会收到反馈。" },
-  { w:"constantly", p:"/ˈkɒnstəntli/", m:"adv. 持续地;不停地", e:"We get feedback constantly.", c:"我们不停地收到反馈。" },
-  { w:"nurture", p:"/ˈnɜːtʃə(r)/", m:"v. 培育;培养(nurture your hobby)", e:"Nurture your hobby between you and your craft.", c:"在独处时培养你的爱好。" },
-  { w:"passion", p:"/ˈpæʃn/", m:"n. 热情;热爱", e:"Turn your hobby into a passion.", c:"把爱好变成热爱。" },
-  { w:"hone", p:"/həʊn/", m:"v. 磨练;精进(hone your craft)", e:"Give yourself time to hone your craft.", c:"给自己时间磨练技艺。" },
-  { w:"firm believer", p:"/fɜːm bɪˈliːvə(r)/", m:"n. 坚信者(I'm a firm believer that...)", e:"I'm a firm believer that practice makes perfect.", c:"我坚信熟能生巧。" },
-  { w:"internalize", p:"/ɪnˈtɜːnəlaɪz/", m:"v. 内化;吸收", e:"Anything you feed your mind, it will internalize.", c:"你喂给大脑的东西,都会被内化。" },
+  { l:1, w:"free talk", p:"/friː tɔːk/", m:"n. 即兴对话;自由交谈", e:"My free talk needs improvement.", c:"我的即兴对话需要提升。" },
+  { l:1, w:"describe", p:"/dɪˈskraɪb/", m:"v. 描述;形容", e:"Can you describe this picture?", c:"你能描述一下这张图吗?" },
+  { l:1, w:"detail", p:"/ˈdiːteɪl/", m:"n. 细节", e:"I cannot describe more details.", c:"我说不出更多细节。" },
+  { l:1, w:"sense", p:"/sens/", m:"n. 感官;感觉(the five senses 五感)", e:"Use your senses to describe things.", c:"用你的感官去描述事物。" },
+  { l:1, w:"sight", p:"/saɪt/", m:"n. 视觉;景象", e:"The sight of the sea makes me calm.", c:"看到大海让我平静。" },
+  { l:1, w:"fresh", p:"/freʃ/", m:"adj. 清新的;新鲜的", e:"The air in the mountains smells fresh.", c:"山里的空气闻起来很清新。" },
+  { l:1, w:"stinky", p:"/ˈstɪŋki/", m:"adj. 臭的(口语,语气重)", e:"You smell so stinky, get out!", c:"你臭死了,快出去!" },
+  { l:1, w:"fragrant", p:"/ˈfreɪɡrənt/", m:"adj. 芬芳的(较文雅,日常口语少用)", e:"The flowers are fragrant.", c:"这些花很芬芳。" },
+  { l:1, w:"bitter", p:"/ˈbɪtə(r)/", m:"adj. 苦的", e:"It tastes sweet and a little bitter.", c:"它甜甜的,带一点苦。" },
+  { l:1, w:"professional", p:"/prəˈfeʃənl/", m:"adj. 专业的", e:"They look so professional and happy.", c:"他们看起来既专业又开心。" },
+  { l:1, w:"photographer", p:"/fəˈtɒɡrəfə(r)/", m:"n. 摄影师", e:"There are some photographers on the set.", c:"片场有几位摄影师。" },
+  { l:1, w:"director", p:"/dəˈrektə(r)/", m:"n. 导演", e:"The director is making a movie.", c:"导演正在拍电影。" },
+  { l:1, w:"barista", p:"/bəˈriːstə/", m:"n. 咖啡师", e:"The barista is making the coffee.", c:"咖啡师正在做咖啡。" },
+  { l:1, w:"latte art", p:"/ˈlɑːteɪ ɑːt/", m:"n. 咖啡拉花", e:"There is a flower picture in the coffee — beautiful latte art.", c:"咖啡上有一朵花,拉花真漂亮。" },
+  { l:1, w:"refresh", p:"/rɪˈfreʃ/", m:"v. 提神;使恢复精神", e:"It helps me to refresh in the morning.", c:"它帮我早上提神。" },
+  { l:1, w:"efficiency", p:"/ɪˈfɪʃnsi/", m:"n. 效率", e:"Coffee increases my work efficiency.", c:"咖啡提升我的工作效率。" },
+  { l:1, w:"vibe", p:"/vaɪb/", m:"n. 氛围(口语,= atmosphere)", e:"I just went there to enjoy the vibe.", c:"我只是去感受一下氛围。" },
+  { l:1, w:"dress up", p:"/dres ʌp/", m:"phr. 扮装;盛装打扮(万圣节 cosplay)", e:"I didn't dress up for the party.", c:"我没有为派对扮装。" },
+  { l:2, w:"interview", p:"/ˈɪntəvjuː/", m:"n./v. 面试;采访", e:"I got an interview last week.", c:"我上周参加了一个面试。" },
+  { l:2, w:"preference", p:"/ˈprefrəns/", m:"n. 偏好;喜好", e:"Advertisements can change people's preferences.", c:"广告能改变人们的偏好。" },
+  { l:2, w:"reality show", p:"/riˈæləti ʃəʊ/", m:"n. 真人秀;综艺节目", e:"I like watching reality shows.", c:"我喜欢看综艺节目。" },
+  { l:2, w:"addicted", p:"/əˈdɪktɪd/", m:"adj. 上瘾的;沉迷的(get addicted to doing)", e:"It's easy to get addicted to watching reality shows.", c:"看综艺很容易上头。" },
+  { l:2, w:"character", p:"/ˈkærəktə(r)/", m:"n. 人物;角色;性格", e:"Running Man has many famous actors and interesting characters.", c:"《跑男》有很多知名演员和有趣的角色。" },
+  { l:2, w:"personality", p:"/ˌpɜːsəˈnæləti/", m:"n. 个性;性格", e:"I am an outgoing person — that's my personality.", c:"我是个外向的人,这就是我的性格。" },
+  { l:2, w:"relatively", p:"/ˈrelətɪvli/", m:"adv. 相对地(relatively speaking 相对来说)", e:"Relatively speaking, crowded places are safer.", c:"相对来说,人多的地方更安全。" },
+  { l:2, w:"texture", p:"/ˈtekstʃə(r)/", m:"n. 口感;质地", e:"I don't like the texture of rice.", c:"我不喜欢米饭的口感。" },
+  { l:2, w:"advertisement", p:"/ədˈvɜːtɪsmənt/", m:"n. 广告", e:"Advertisements show up around our lives.", c:"广告围绕我们的生活出现。" },
+  { l:2, w:"fixed", p:"/fɪkst/", m:"adj. 固定的(fixed idea 固有想法)", e:"People have their fixed ideas and habits.", c:"人们有自己固有的想法和习惯。" },
+  { l:2, w:"guide", p:"/ɡaɪd/", m:"v. 引导;指导(guide sb to do sth)", e:"Ads can guide people to make different decisions.", c:"广告能引导人们做出不同的决定。" },
+  { l:2, w:"facilitate", p:"/fəˈsɪlɪteɪ/", m:"v. 促进;使便利(正式)", e:"Good tools facilitate our work.", c:"好工具能促进我们的工作。" },
+  { l:2, w:"judgement", p:"/ˈdʒʌdʒmənt/", m:"n. 判断力;判断(have one's own judgement)", e:"People have their own judgement about ads.", c:"人们对广告有自己的判断。" },
+  { l:2, w:"show up", p:"/ʃəʊ ʌp/", m:"phr. 出现;露面", e:"Ads show up around my life.", c:"广告在我的生活中到处出现。" },
+  { l:2, w:"a sense of", p:"/ə sens əv/", m:"phr. 一种……的感觉(a sense of newness 新鲜感)", e:"Traveling gives me a sense of newness.", c:"旅行给我一种新鲜感。" },
+  { l:2, w:"prefer", p:"/prɪˈfɜː(r)/", m:"v. 更喜欢(prefer A to B 比起B更喜欢A)", e:"I prefer reality shows to movies.", c:"比起电影,我更喜欢综艺。" },
+  { l:2, w:"mainly", p:"/ˈmeɪnli/", m:"adv. 主要地(mainly because 主要是因为)", e:"I like it, mainly because it's so funny.", c:"我喜欢它,主要是因为它很好笑。" },
+  { l:2, w:"in a rush", p:"/ɪn ə rʌʃ/", m:"phr. 匆忙;赶时间", e:"I'm in a rush to get to work.", c:"我赶着去上班。" },
+  { l:3, w:"overtime", p:"/ˈəʊvətaɪm/", m:"n. 加班(have overtime / work overtime)", e:"I have overtime again today.", c:"我今天又加班。" },
+  { l:3, w:"traffic jam", p:"/ˈtræfɪk dʒæm/", m:"n. 堵车;交通堵塞", e:"I was late because of the traffic jam.", c:"因为堵车我迟到了。" },
+  { l:3, w:"presentation", p:"/ˌpreznˈteɪʃn/", m:"n. 演讲;工作汇报(give a presentation)", e:"I gave a presentation to my clients.", c:"我给客户做了一场汇报。" },
+  { l:3, w:"client", p:"/ˈklaɪənt/", m:"n. 客户(≈ customer)", e:"I need to meet my clients this afternoon.", c:"我今天下午要见客户。" },
+  { l:3, w:"confident", p:"/ˈkɒnfɪdənt/", m:"adj. 自信的(be confident about)", e:"I am so confident about data explanation.", c:"我对数据讲解很有自信。" },
+  { l:3, w:"when it comes to", p:"/wen ɪt kʌmz tuː/", m:"phr. 当谈到;当涉及到", e:"Especially when it comes to data.", c:"尤其是谈到数据的时候。" },
+  { l:3, w:"explanation", p:"/ˌekspləˈneɪʃn/", m:"n. 解释;说明(explain v.)", e:"My explanation of the data was clear.", c:"我对数据的讲解很清楚。" },
+  { l:3, w:"networking", p:"/ˈnetwɜːkɪŋ/", m:"n. 人脉拓展;社交(a networking tool 社交工具)", e:"LinkedIn is a powerful networking tool.", c:"领英是一个强大的职场社交工具。" },
+  { l:3, w:"employee", p:"/ɪmˈplɔɪiː/", m:"n. 雇员;员工(employer 雇主)", e:"Whether you're an employee or a freelancer.", c:"无论你是雇员还是自由职业者。" },
+  { l:3, w:"freelancer", p:"/ˈfriːlɑːnsə(r)/", m:"n. 自由职业者", e:"She works as a freelancer.", c:"她做自由职业。" },
+  { l:3, w:"opening line", p:"/ˈəʊpnɪŋ laɪn/", m:"n. 开场白", e:"You know the feeling of... is a great opening line.", c:"『你知道那种……感觉吗』是很好的开场白。" },
+  { l:3, w:"unforgettable", p:"/ˌʌnfəˈɡetəbl/", m:"adj. 难忘的", e:"It was an unforgettable trip.", c:"那是一次难忘的旅行。" },
+  { l:3, w:"narrative", p:"/ˈnærətɪv/", m:"n. 叙事;讲故事", e:"Narrative skill matters in presentations too.", c:"叙事能力在汇报中同样重要。" },
+  { l:3, w:"conflict", p:"/ˈkɒnflɪkt/", m:"n. 冲突;(故事里的)意外", e:"Every good story needs a conflict.", c:"每个好故事都需要一个冲突。" },
+  { l:3, w:"initially", p:"/ɪˈnɪʃəli/", m:"adv. 起初;一开始(≈ at first,更地道)", e:"Initially, I didn't know it would snow.", c:"起初,我不知道会下雪。" },
+  { l:3, w:"surprisingly", p:"/səˈpraɪzɪŋli/", m:"adv. 出人意料地", e:"Surprisingly, the train had some trouble.", c:"出人意料的是,火车出了故障。" },
+  { l:3, w:"luckily", p:"/ˈlʌkɪli/", m:"adv. 幸运的是", e:"Luckily, we didn't need to pay again.", c:"幸运的是,我们不用再付一次钱。" },
+  { l:3, w:"gradually", p:"/ˈɡrædʒuəli/", m:"adv. 渐渐地;逐步地", e:"Gradually, I got used to it.", c:"渐渐地,我习惯了。" },
+  { l:3, w:"that's why", p:"/ðæts waɪ/", m:"phr. 这就是为什么……(叙事收尾)", e:"That's why I think this trip is unforgettable.", c:"这就是为什么我觉得这次旅行难忘。" },
+  { l:3, w:"whether you like it or not", p:"/ˌweðə juː ˈlaɪk ɪt ɔː ˈnɒt/", m:"phr. 不管你喜欢与否", e:"Whether you like it or not, you need to finish the job.", c:"不管喜不喜欢,你都得把活干完。" },
+  { l:4, w:"wedding", p:"/ˈwedɪŋ/", m:"n. 婚礼(wedding party 婚宴)", e:"I went to my friend's wedding last weekend.", c:"我上周末参加了朋友的婚礼。" },
+  { l:4, w:"lawn wedding", p:"/lɔːn ˈwedɪŋ/", m:"n. 草坪婚礼", e:"They had a romantic lawn wedding.", c:"他们办了一场浪漫的草坪婚礼。" },
+  { l:4, w:"admire", p:"/ədˈmaɪə(r)/", m:"v. 欣赏;钦佩", e:"I really admire her.", c:"我真的很欣赏她。" },
+  { l:4, w:"mistress", p:"/ˈmɪstrəs/", m:"n. 情人;小三(正式说法)", e:"He has a mistress.", c:"他有个情人(小三)。" },
+  { l:4, w:"affair", p:"/əˈfeə(r)/", m:"n. 婚外情;风流韵事(have an affair)", e:"He had an affair and left the company.", c:"他出了婚外情,离开了公司。" },
+  { l:4, w:"cheat on", p:"/tʃiːt ɒn/", m:"phr. 对……不忠(cheat on his wife)", e:"He cheated on his wife.", c:"他背叛了妻子。" },
+  { l:4, w:"dependable", p:"/dɪˈpendəbl/", m:"adj. 可靠的;靠得住的(≈ reliable)", e:"She is smart and dependable.", c:"她聪明又可靠。" },
+  { l:4, w:"suggestion", p:"/səˈdʒestʃən/", m:"n. 建议(give me suggestions)", e:"She always gives me suggestions.", c:"她总给我建议。" },
+  { l:4, w:"colleague", p:"/ˈkɒliːɡ/", m:"n. 同事", e:"He is friendly with every colleague.", c:"他对每个同事都很友好。" },
+  { l:4, w:"although", p:"/ɔːlˈðəʊ/", m:"conj. 虽然(⚠ 不与 but 连用)", e:"Although his voice is loud, he is kind.", c:"虽然他嗓门大,但他人很好。" },
+  { l:4, w:"criticize", p:"/ˈkrɪtɪsaɪz/", m:"v. 批评(criticism n. 批评)", e:"She didn't criticize me at all.", c:"她完全没有批评我。" },
+  { l:4, w:"accuse", p:"/əˈkjuːz/", m:"v. 指责;指控(accuse sb of sth)", e:"She didn't accuse me of anything.", c:"她没有指责我任何事。" },
+  { l:4, w:"blame", p:"/bleɪm/", m:"v. 责怪(blame sb for sth)", e:"Don't blame me for that.", c:"别因为那件事怪我。" },
+  { l:4, w:"complaint", p:"/kəmˈpleɪnt/", m:"n. 投诉;抱怨(complain v.)", e:"A customer made a complaint about our delivery.", c:"有客户投诉我们的交付。" },
+  { l:4, w:"analyze", p:"/ˈænəlaɪz/", m:"v. 分析(≈ analyse)", e:"She helped me analyze the problem.", c:"她帮我分析了问题。" },
+  { l:4, w:"appease", p:"/əˈpiːz/", m:"v. 安抚;平息", e:"She helped me appease the customer.", c:"她帮我安抚了客户。" },
+  { l:4, w:"mean", p:"/miːn/", m:"adj. 刻薄的;凶的(口语)", e:"I thought she was mean before.", c:"我以前觉得她很凶。" },
+  { l:4, w:"conceited", p:"/kənˈsiːtɪd/", m:"adj. 自负的(≈ overconfident 过于自信的)", e:"She is a little conceited.", c:"她有点自负。" },
+  { l:4, w:"personality", p:"/ˌpɜːsəˈnæləti/", m:"n. 性格;个性", e:"I don't want to copy this personality.", c:"我不想复制这种性格。" },
+  { l:4, w:"previous", p:"/ˈpriːviəs/", m:"adj. 之前的;上一个的(my previous leader)", e:"Rachel is my previous leader.", c:"Rachel 是我之前的领导。" },
+  { l:4, w:"communication skills", p:"/kəˌmjuːnɪˈkeɪʃn skɪlz/", m:"phr. 沟通技巧(≈ high EQ)", e:"She has great communication skills.", c:"她沟通能力很强。" },
+  { l:5, w:"critical thinking", p:"/ˈkrɪtɪkl ˈθɪŋkɪŋ/", m:"n. 批判性思维(客观多角度思考)", e:"We need critical thinking to discuss this topic.", c:"讨论这个话题需要批判性思维。" },
+  { l:5, w:"objective", p:"/əbˈdʒektɪv/", m:"adj. 客观的(↔ subjective 主观的)", e:"Let's look at this issue objectively.", c:"我们客观地看这个问题。" },
+  { l:5, w:"personally", p:"/ˈpɜːsənəli/", m:"adv. 就我个人而言(Personally, I think...)", e:"Personally, I think we should reply.", c:"就我个人而言,我认为应该回。" },
+  { l:5, w:"overall", p:"/ˌəʊvərˈɔːl/", m:"adv. 总的来说(Overall, I'd say...)", e:"Overall, I'd say it depends on the situation.", c:"总的来说,我认为要看具体情况。" },
+  { l:5, w:"put yourself in someone's shoes", p:"/pʊt jɔːˈself ɪn ˈsuːm wʌnz ʃuːz/", m:"phr. 换位思考", e:"Put yourself in my shoes — you'd reply too.", c:"换位思考一下,你也会回的。" },
+  { l:5, w:"reply to", p:"/rɪˈplaɪ tuː/", m:"phr. 回复(reply to messages)", e:"Should we reply to work messages after hours?", c:"下班后该回工作消息吗?" },
+  { l:5, w:"emergency", p:"/ɪˈmɜːdʒənsi/", m:"n. 紧急情况", e:"Sometimes there are emergencies with customers.", c:"有时客户那边会有紧急情况。" },
+  { l:5, w:"balance", p:"/ˈbæləns/", m:"v./n. 平衡(balance work and life)", e:"They want to balance work and life.", c:"他们想要平衡工作与生活。" },
+  { l:5, w:"ignore", p:"/ɪɡˈnɔː(r)/", m:"v. 忽略;不理会", e:"Ignore the rest until tomorrow morning.", c:"剩下的先不理,明天早上再说。" },
+  { l:5, w:"cooperate", p:"/kəʊˈɒpəreɪt/", m:"v. 合作(cooperate with sb)", e:"Quick replies help me cooperate with customers.", c:"及时回复有助于我和客户合作。" },
+  { l:5, w:"satisfaction", p:"/ˌsætɪsˈfækʃn/", m:"n. 满意(customer satisfaction 客户满意度)", e:"I need to keep customer satisfaction high.", c:"我要保持客户满意度。" },
+  { l:5, w:"delivery", p:"/dɪˈlɪvəri/", m:"n. 交付;送货", e:"I supervise the delivery of every project.", c:"我监督每个项目的交付。" },
+  { l:5, w:"supervise", p:"/ˈsuːpəvaɪz/", m:"v. 监督(supervisor n. 主管)", e:"I need to supervise the whole process.", c:"我需要监督整个流程。" },
+  { l:5, w:"exhibition", p:"/ˌeksɪˈbɪʃn/", m:"n. 展会;展览", e:"The company doesn't attend exhibitions this year.", c:"公司今年不参展。" },
+  { l:5, w:"maintain", p:"/meɪnˈteɪn/", m:"v. 维护;维持(maintain old customers 维护老客户)", e:"We maintain many old customers.", c:"我们维护着很多老客户。" },
+  { l:5, w:"mindset", p:"/ˈmaɪndset/", m:"n. 心态;思维模式", e:"You have a good mindset.", c:"你心态很好。" },
+  { l:5, w:"advantage", p:"/ədˈvɑːntɪdʒ/", m:"n. 优势;优点(↔ disadvantage 缺点)", e:"Know your advantage and maximize it.", c:"了解自己的优势并放大它。" },
+  { l:5, w:"maximize", p:"/ˈmæksɪmaɪz/", m:"v. 最大化;充分利用", e:"She maximized her advantage.", c:"她把自身优势发挥到最大。" },
+  { l:5, w:"makeup", p:"/ˈmeɪkʌp/", m:"n. 化妆;化妆品", e:"She is very good at makeup.", c:"她很擅长化妆。" },
+  { l:5, w:"outfit", p:"/ˈaʊtfɪt/", m:"n. 穿搭;全套服装", e:"Her outfits are always stylish.", c:"她的穿搭一直很时髦。" },
+  { l:5, w:"optimistic", p:"/ˌɒptɪˈmɪstɪk/", m:"adj. 乐观的(≈ positive)", e:"She is always so optimistic.", c:"她一直都很乐观。" },
+  { l:5, w:"marry", p:"/ˈmæri/", m:"v. 与……结婚(直接接人,⚠ 不加 with)", e:"She married a rich man.", c:"她嫁给了一个有钱人。" },
+  { l:6, w:"scratch", p:"/skrætʃ/", m:"v. 抓;挠(scratched by a cat 被猫抓)", e:"I got scratched by a cat last week.", c:"我上周被猫抓了。" },
+  { l:6, w:"vaccine", p:"/ˈvæksiːn/", m:"n. 疫苗", e:"I went to the hospital for the vaccine.", c:"我去医院打了疫苗。" },
+  { l:6, w:"summary", p:"/ˈsʌməri/", m:"n. 总结;概要(make a summary)", e:"Let me make a summary of my year.", c:"我来总结一下这一年。" },
+  { l:6, w:"expect", p:"/ɪkˈspekt/", m:"v. 预料;期待(I didn't expect that...)", e:"I didn't expect to visit so many countries.", c:"我没想到能去这么多国家。" },
+  { l:6, w:"visa", p:"/ˈviːzə/", m:"n. 签证(UK visa 英国签证)", e:"I'm preparing for my UK visa.", c:"我在准备英国签证。" },
+  { l:6, w:"assign", p:"/əˈsaɪn/", m:"v. 分配(assign work to sb)", e:"I will assign the work to them.", c:"我会把工作分配给他们。" },
+  { l:6, w:"management", p:"/ˈmænɪdʒmənt/", m:"n. 管理(optimize the management 优化管理)", e:"We need to optimize the management.", c:"我们需要优化管理。" },
+  { l:6, w:"optimize", p:"/ˈɒptɪmaɪz/", m:"v. 优化(≈ improve)", e:"Let's optimize the rules.", c:"我们来优化一下规则。" },
+  { l:6, w:"award", p:"/əˈwɔːd/", m:"n. 奖项;奖赏(receive an award)", e:"She received the Artist of the Year award.", c:"她拿到了年度最佳艺人奖。" },
+  { l:6, w:"inspire", p:"/ɪnˈspaɪə(r)/", m:"v. 鼓舞;启发(be inspired by 受……启发)", e:"I was so inspired by her story.", c:"她的故事让我很受启发。" },
+  { l:6, w:"diligence", p:"/ˈdɪlɪdʒəns/", m:"n. 勤奋;用功(diligent adj.)", e:"I was inspired by her diligence.", c:"她的勤奋激励了我。" },
+  { l:6, w:"luxury", p:"/ˈlʌkʃəri/", m:"n. 奢侈;享受(have the luxury of doing 有幸做)", e:"I had the luxury of spending a month in Japan.", c:"我有幸在日本待了一个月。" },
+  { l:6, w:"craft", p:"/krɑːft/", m:"n. 技艺;手艺(work at / hone your craft)", e:"She spent years working at her craft.", c:"她花了多年磨练技艺。" },
+  { l:6, w:"trial and error", p:"/ˈtraɪəl ənd ˈerə(r)/", m:"n. 反复试错(through trial and error)", e:"I learned it through trial and error.", c:"我靠反复试错学会的。" },
+  { l:6, w:"ambitious", p:"/æmˈbɪʃəs/", m:"adj. 有抱负的;有野心的", e:"She is an ambitious young woman.", c:"她是个有抱负的年轻人。" },
+  { l:6, w:"feedback", p:"/ˈfiːdbæk/", m:"n. 反馈(immediate feedback 即时反馈)", e:"You get feedback for everything you post.", c:"你发什么都会收到反馈。" },
+  { l:6, w:"constantly", p:"/ˈkɒnstəntli/", m:"adv. 持续地;不停地", e:"We get feedback constantly.", c:"我们不停地收到反馈。" },
+  { l:6, w:"nurture", p:"/ˈnɜːtʃə(r)/", m:"v. 培育;培养(nurture your hobby)", e:"Nurture your hobby between you and your craft.", c:"在独处时培养你的爱好。" },
+  { l:6, w:"passion", p:"/ˈpæʃn/", m:"n. 热情;热爱", e:"Turn your hobby into a passion.", c:"把爱好变成热爱。" },
+  { l:6, w:"hone", p:"/həʊn/", m:"v. 磨练;精进(hone your craft)", e:"Give yourself time to hone your craft.", c:"给自己时间磨练技艺。" },
+  { l:6, w:"firm believer", p:"/fɜːm bɪˈliːvə(r)/", m:"n. 坚信者(I'm a firm believer that...)", e:"I'm a firm believer that practice makes perfect.", c:"我坚信熟能生巧。" },
+  { l:6, w:"internalize", p:"/ɪnˈtɜːnəlaɪz/", m:"v. 内化;吸收", e:"Anything you feed your mind, it will internalize.", c:"你喂给大脑的东西,都会被内化。" },
 // ★★★ 新单词粘贴在这一行的上方 ★★★
 ];
 
@@ -855,6 +926,20 @@ function renderHome(){
     '<div class="sec-title">课程列表</div>' + cards;
 }
 
+function lessonWordsHTML(l){
+  const list = WORDS.filter(function(w){ return w.l === l.id; });
+  if(!list.length){ return ''; }
+  return '<div class="section"><h2>本课生词(' + list.length + ' 个)</h2>' +
+    '<div class="lwgrid">' + list.map(function(w){
+      return '<div class="lwcard">' +
+        '<div class="lwtop"><span class="lwword">' + w.w + '</span>' + sayBtn(w.w) + '</div>' +
+        '<div class="lwphon">' + w.p + '</div>' +
+        '<div class="lwmean">' + w.m + '</div>' +
+      '</div>';
+    }).join('') + '</div>' +
+    '<div style="margin-top:12px;font-size:13px;color:var(--sub)">例句与测验 → <a href="#/vocabulary" target="_self">生词本</a> · <a href="#/train" target="_self">训练室</a></div></div>';
+}
+
 function renderLesson(id){
   const l = LESSONS.find(x => x.id === id);
   if(!l){ app.innerHTML = '<div class="empty">没有找到这节课 😅<br><br><a href="#/" target="_self">← 返回课程列表</a></div>'; return; }
@@ -881,7 +966,8 @@ function renderLesson(id){
     '<div class="tags" style="margin-top:10px">' + l.tags.map(t => '<span class="tag">' + t + '</span>').join('') + '</div>' +
     '<div class="sum">' + l.summary + '</div></div>' +
     sections +
-    '<div style="text-align:center;margin-top:26px"><a class="btn" href="#/vocabulary" target="_self">去本课生词本复习 →</a></div>';
+    lessonWordsHTML(l) +
+    '<div style="text-align:center;margin-top:26px"><a class="btn" href="#/vocabulary" target="_self">去生词本复习全部 →</a></div>';
 }
 
 function vcardHTML(w, adv){
@@ -893,24 +979,43 @@ function vcardHTML(w, adv){
   '</div>';
 }
 
+function posOf(m){
+  m = (m || "").trim();
+  if(/^adv\./.test(m)) return '副词';
+  if(/^adj\./.test(m)) return '形容词';
+  if(/^v\./.test(m) || /^n\.\/v\./.test(m)) return '动词';
+  if(/^n\./.test(m)) return '名词';
+  return '短语';
+}
+
 function renderVocab(){
   app.innerHTML =
     '<a class="backlink" href="#/" target="_self">← 返回课程列表</a>' +
-    '<div class="sec-title" style="margin-top:0">本课生词(' + WORDS.length + ' 个)</div>' +
+    '<div class="sec-title" style="margin-top:0">生词本(' + WORDS.length + ' 个,按词性分类)</div>' +
     '<div class="toolbar"><input class="search" id="vsearch" placeholder="输入英文或中文,过滤生词…"></div>' +
-    '<div class="vgrid" id="vgrid"></div>' +
+    '<div id="posArea"></div>' +
     '<div class="vsec">' +
       '<div class="sec-title">常用口语副词(' + ADVERBS.length + ' 个)</div>' +
-      '<div class="vsec-note">口语里加上副词,描述更细致、语气更自然,单独背这一组就够日常用了。</div>' +
+      '<div class="vsec-note">口语里加上副词,描述更细致、语气更自然。</div>' +
       '<div class="vgrid" id="agrid"></div>' +
     '</div>';
 
+  const GROUPS = ['动词','名词','形容词','副词','短语'];
   function draw(kw){
     kw = (kw || "").trim().toLowerCase();
     const match = function(w){ return !kw || w.w.toLowerCase().includes(kw) || w.m.toLowerCase().includes(kw) || w.c.includes(kw); };
-    const list1 = WORDS.filter(match);
+    let html = '';
+    let stat = [];
+    GROUPS.forEach(function(g){
+      const list = WORDS.filter(function(w){ return posOf(w.m) === g && match(w); });
+      if(!list.length){ return; }
+      stat.push(g + ' ' + list.length);
+      html += '<div class="msec">' + g + '(' + list.length + ')</div>' +
+              '<div class="vgrid">' + list.map(function(w){ return vcardHTML(w, false); }).join('') + '</div>';
+    });
+    if(!html){ html = '<div class="empty">没有匹配的生词</div>'; }
+    document.getElementById("posArea").innerHTML = html;
     const list2 = ADVERBS.filter(match);
-    document.getElementById("vgrid").innerHTML = list1.map(function(w){ return vcardHTML(w, false); }).join('') || '<div class="empty">没有匹配的生词</div>';
     document.getElementById("agrid").innerHTML = list2.map(function(w){ return vcardHTML(w, true); }).join('') || '<div class="empty">没有匹配的副词</div>';
   }
   draw("");
@@ -984,6 +1089,29 @@ function renderTrain(){
           '<button class="btn gray" id="fcKnow">👍 认识</button>' +
           '<button class="btn" id="fcNo">🔄 还不熟</button>' +
         '</div>' +
+      '</div>' +
+
+      '<div class="tcard"><h3>🎯 猜词挑战(看中文,3 秒想出英文)</h3>' +
+        '<div class="fcprog"><span>进度 <b id="gIdx">0</b>/10</span><span>✅ 记得 <b id="gOk">0</b></span><span>❌ 忘了 <b id="gNo">0</b></span></div>' +
+        '<div class="gcard">' +
+          '<div class="gface" id="gQ">' +
+            '<div class="gq-mean" id="gMean"></div>' +
+            '<div class="gq-sub" id="gSub">3 秒内想出对应的英文单词!</div>' +
+            '<div class="gbar"><div class="gbar-in" id="gbarIn"></div></div>' +
+          '</div>' +
+          '<div class="gface" id="gA" style="display:none">' +
+            '<div class="ga-word" id="gWord"></div>' +
+            '<div class="ga-phon" id="gPhon"></div>' +
+            '<div id="gSay"></div>' +
+            '<div class="ga-mean" id="gMean2"></div>' +
+          '</div>' +
+        '</div>' +
+        '<div class="btnrow">' +
+          '<button class="btn" id="gShow">👀 想好了,看答案</button>' +
+          '<button class="btn" id="gRight" style="display:none">✅ 我记得</button>' +
+          '<button class="btn gray" id="gWrong" style="display:none">❌ 忘了</button>' +
+        '</div>' +
+        '<div style="text-align:center;margin-top:10px"><button class="chip" id="gRestart">🔄 换一批(随机 10 个)</button></div>' +
       '</div>' +
     '</div>';
 
@@ -1111,6 +1239,66 @@ function renderTrain(){
   el("fcKnow").addEventListener("click", function(){ mark(true); });
   el("fcNo").addEventListener("click", function(){ mark(false); });
   drawCard();
+
+  /* ---- 猜词挑战:看中文 3 秒猜英文 ---- */
+  let gQueue = [], gCur = null, gIdx = 0, gOk = 0, gNo = 0, gIv = null, gT = 3;
+  function cleanMean(m){
+    return (m || "").replace(/^(n\.|v\.|adj\.|adv\.|phr\.|conj\.|pron\.|prep\.)\s*/, "").replace(/\(.*?\)/g, "").trim();
+  }
+  function gStop(){ if(gIv){ clearInterval(gIv); gIv = null; } }
+  function gNext(){
+    gStop();
+    el("gRight").style.display = "none"; el("gWrong").style.display = "none"; el("gShow").style.display = "";
+    if(gIdx >= gQueue.length){
+      el("gQ").style.display = "";
+      el("gA").style.display = "none";
+      el("gMean").textContent = "🎉 本轮完成!";
+      el("gSub").textContent = "记得 " + gOk + " 个 / 忘了 " + gNo + " 个 —— 忘了的去生词本再看看";
+      el("gbarIn").style.width = "0%";
+      return;
+    }
+    gCur = gQueue[gIdx];
+    el("gIdx").textContent = gIdx + 1;
+    el("gQ").style.display = ""; el("gA").style.display = "none";
+    el("gMean").textContent = cleanMean(gCur.m);
+    el("gSub").textContent = "3 秒内想出对应的英文单词!";
+    el("gbarIn").style.width = "100%";
+    gT = 3;
+    gIv = setInterval(function(){
+      gT -= 0.05;
+      el("gbarIn").style.width = Math.max(gT / 3 * 100, 0) + "%";
+      if(gT <= 0){ gReveal(); }
+    }, 50);
+  }
+  function gReveal(){
+    gStop();
+    if(!gCur){ return; }
+    el("gQ").style.display = "none"; el("gA").style.display = "";
+    el("gWord").textContent = gCur.w;
+    el("gPhon").textContent = gCur.p;
+    el("gSay").innerHTML = sayBtn(gCur.w);
+    el("gMean2").textContent = gCur.m + " · " + gCur.c;
+    el("gShow").style.display = "none";
+    el("gRight").style.display = ""; el("gWrong").style.display = "";
+    speak(gCur.w);
+  }
+  function gMark(know){
+    if(!gCur){ return; }
+    if(know){ gOk++; } else { gNo++; }
+    el("gOk").textContent = gOk; el("gNo").textContent = gNo;
+    gCur = null; gIdx++;
+    gNext();
+  }
+  function gNewRound(){
+    gQueue = shuffle(WORDS).slice(0, 10); gIdx = 0; gOk = 0; gNo = 0;
+    el("gOk").textContent = 0; el("gNo").textContent = 0;
+    gNext();
+  }
+  el("gShow").addEventListener("click", gReveal);
+  el("gRight").addEventListener("click", function(){ gMark(true); });
+  el("gWrong").addEventListener("click", function(){ gMark(false); });
+  el("gRestart").addEventListener("click", gNewRound);
+  gNewRound();
 }
 
 /* ================= 句式中心(举一反三:一个句式三个例句) ================= */
@@ -1166,8 +1354,6 @@ function renderModels(){
     '<a class="backlink" href="#/" target="_self">← 返回课程列表</a>' +
     '<div class="sec-title" style="margin-top:0">范文朗读</div>' +
     '<div style="font-size:13.5px;color:var(--sub);margin:-6px 0 16px">点 🔊 整段朗读,跟着做影子跟读;全部按课程顺序排列。</div>';
-  let total = 0;
-  LESSONS.forEach(function(l){ total += (l.models ? l.models.length : 0); });
   let count = 0;
   LESSONS.forEach(function(l){
     if(!l.models || !l.models.length){ return; }
