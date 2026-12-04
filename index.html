@@ -154,6 +154,12 @@ main{max-width:960px;margin:0 auto;padding:26px 16px 70px}
 .fcprog b{color:var(--ink)}
 .streakbar{display:flex;gap:10px;align-items:center;background:#fff6ec;border:1px solid #ffe1b0;border-radius:14px;padding:12px 16px;font-size:14px;margin-bottom:16px}
 .streakbar .fire{font-size:20px}
+.pxhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.px{font-size:17px;font-weight:800;color:var(--purple)}
+.pxm{font-size:13px;color:var(--sub)}
+.pex{display:flex;gap:8px;align-items:baseline;padding:8px 0;border-top:1px dashed var(--line);font-size:14px}
+.pen{flex:1.2}
+.pcn{flex:1;color:var(--sub);font-size:13px}
 
 /* ===== 范文页 ===== */
 .mcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:16px}
@@ -182,6 +188,7 @@ footer{text-align:center;color:#a5a5bd;font-size:12.5px;padding:26px 16px 40px}
     <a class="nl" href="#/vocabulary" target="_self" data-nav="vocab">生词本</a>
     <a class="nl" href="#/train" target="_self" data-nav="train">训练</a>
     <a class="nl" href="#/models" target="_self" data-nav="models">范文</a>
+    <a class="nl" href="#/phrases" target="_self" data-nav="phrases">句式</a>
     <a class="nl" href="#/settings" target="_self" data-nav="settings">声音设置</a>
     <a class="nl" href="https://my.feishu.cn/drive/folder/Quq0fp2TLlTWuGdfNL8cagzSnSX?from=space_personal_filelist" target="_self">📁 课程回放</a>
   </div>
@@ -549,6 +556,75 @@ const LESSONS = [
       { h: "课后作业", type: "homework", text: "1) 背熟「范文」页的『下班回消息』五步法范文;2) 用五步法练一个新话题(如 should we work overtime?),1 分钟内说完;3) 准备 3-5 个好问题,下次英语角用;4) 周末看看英文歌词/YouTube,按兴趣积累表达。" },
     ]
   },
+  {
+    id: 6,
+    date: "2026-12-03",
+    title: "第 6 课:即兴话题答辩 + Taylor Swift 演讲跟读精讲",
+    subtitle: "Mike 老师 · 英语口语提升",
+    summary: "课前分享被猫抓去打疫苗的乌龙和 2026 年终总结(旅行+英国签证),Mike 教『关键词先输出+换词升级』;即兴话题四连练(多一天假/当一天 leader/下班回消息/朋友的商业想法),核心要求:像中文聊天一样直接给答案、先抛问题再说方案、说大白话;跟读 Taylor Swift 获奖感言,学弱读/重读标记法和『先练快再带感情』;最后首测 Mike 自建的 AI 即兴训练工具,定下『轮播提示→全部提示→脱稿』三步训练法。",
+    tags: ["即兴话题", "年终总结", "跟读精讲", "AI训练工具", "三步训练法"],
+    models: [
+      { t: "2026 年终总结 · 升级范文",
+        cn: "升级点:happy → excited / surprising;加 I didn't expect that...(我没想到);不足也要收个尾(a little bad, but anyway I will keep going)",
+        en: "Well, actually, the whole year of 2026 made me so excited — I didn't expect that I could visit so many different countries, like Thailand, Japan and Europe. I learned so many things over there. Right now I am preparing for my UK visa, so I hope next year will be even better. But you know, my work is still nothing different, which is a little bad for me. Anyway, I will keep going." },
+      { t: "当一天团队负责人 · 即兴范文",
+        cn: "结构:先抛问题(最大的问题是什么)→ 再说怎么改(come up with ideas / optimize the management / cut the rules)→ 给情绪",
+        en: "Well, actually, we do creative work, so we need to come up with more ideas in our daily work. But the biggest problem in our company is that we have too many rules — everything is too standardized. If I were the leader for one day, I would optimize the management and cut the unnecessary rules, and try my best to give everyone more space for their own ideas." },
+    ],
+    sections: [
+      { h: "一、课前:被猫抓与疫苗乌龙", type: "list", items: [
+        "Sylvia 前几天被猫抓了(scratch),去医院打疫苗(vaccine)——注意是<b>猫抓</b>被抓,不是车祸也不是被警察抓。",
+        "疫苗常识:超过三个月需要再打,double vaccine;确认之后终身免疫的部分不用再打。",
+        "好消息:作业写了两遍——主动做一件事一两次没效果,<b>坚持长期做才有用</b>。",
+      ]},
+
+      { h: "二、年终总结 free talk:关键词先输出 + 换词升级", type: "list", items: [
+        "Sylvia 的 2026:去了泰国、日本、欧洲很多地方旅行,最近在准备英国签证,2027 还想继续。",
+        "Mike 包装技巧:① <b>关键词先输出</b>,浓缩成两句话;② <b>换词升级</b>——happy 太平,换成 excited / amazing / surprising;③ 加 <span class='en'>I didn't expect that...</span>(我没想到)制造起伏。",
+        "收尾不忘短板:工作没什么变化,a little bad for me——但 <span class='en'>anyway, I will keep going.</span>",
+      ]},
+
+      { h: "三、即兴话题 1:突然多一天假怎么安排", type: "list", items: [
+        "V1 太绕:if I suddenly get a day off, I will feel excited...——Mike:像中文聊天一样<b>直接给答案</b>(『那我肯定要睡一天,要么就约朋友玩呗』),别用 if 开头客套。",
+        "升级表达:<span class='en'>make full use of it</span>(充分利用)替换普通的 use;跟朋友出去用 <span class='en'>hang out with my friends</span>。",
+        "训练方向:接下来几堂课专门练即兴话题,把中文聊天的感觉直接平移到英语。",
+      ]},
+
+      { h: "四、即兴话题 2:当一天团队负责人,先改什么", type: "list", items: [
+        "V1 太平:做 SOP、沟通、<span class='en'>assign work to them</span>(分配工作)——Mike:<b>先抛问题再提方案</b>,加情绪;问题才是你要改它的原因。",
+        "她的真实想法(中文理顺后):做的是创意工作,但公司规矩太多、太标准化 → 要给大家更多个人想法的空间。",
+        "关键词升级:<span class='en'>come up with ideas</span>(想点子)、<span class='en'>optimize the management</span>(优化管理)、<span class='en'>cut the rules</span>(砍掉繁琐规矩)、<span class='en'>try our best</span>(尽力)。",
+      ]},
+
+      { h: "五、即兴话题 3 & 4:大白话训练", type: "list", items: [
+        "『下班回消息吗』:别文绉绉,要<b>大白话</b>——『我就看情况,急就回,不急我都睡觉了谁回啊』;十二点了还回消息,that's me。",
+        "『朋友的商业想法不靠谱,说不说』:Sylvia 选直接说——<span class='en'>Honestly, I will say it, because he is my friend and he trusts me.</span>(信任你才问你,更要诚实)。",
+      ]},
+
+      { h: "六、跟读精讲:Taylor Swift 获奖感言", type: "list", items: [
+        "素材:Artist of the Year 领奖致辞(真情实感、口语化、即兴感强)。",
+        "<b>四遍法</b>:① 盲听 ② 理解意思和情绪 ③ 看标记读(加粗=重读,灰色=弱读快读) ④ 影子跟读。",
+        "核心技巧:<b>先把最快的速度练起来</b>——嘴巴肌肉先适应快,之后自然带上停顿和感情;跟读不必逐词一样,抓住六七成的节奏感即可。",
+        "金句与表达:<span class='en'>more than anything in the world</span>(最爱)、<span class='en'>I had the luxury of spending thousands of hours working at my craft</span>、<span class='en'>through trial and error</span>(反复试错)、<span class='en'>immediate feedback constantly</span>、<span class='en'>give yourself time to make mistakes</span>、<span class='en'>hone your craft</span>(磨练技艺)。",
+        "内容启示:从爱好(hobby)长成事业(career)的过程——培养兴趣、允许犯错、别急着要反馈。",
+      ]},
+
+      { h: "七、新工具首秀:AI 即兴训练 + 三步训练法", type: "list", items: [
+        "Mike 自建训练工具(GPT 制作+AI 实时生成提示):固定话题+随机分步提示+倒计时,练<b>反应力和逻辑</b>。",
+        "Sylvia 实测反馈:能快速练回答、引导她说更多、优化逻辑;但个别提示怪异看不懂(待优化);有中文在会反应快,英文-only 更能练速度。",
+        "定下<b>三步训练法</b>(下节课正式用):① 轮播提示逐句说 → ② 全部提示列一页,按自己节奏复述 → ③ 脱稿再说一遍。",
+        "话题库来自课堂笔记延伸;分快速版(3-4 句引导)和深度版(7-8 句);未来计划加语音评分。",
+      ]},
+
+      { h: "八、学生需求:句式中心(举一反三)", type: "list", items: [
+        "Sylvia 提出:课上学了很多零散表达(come up with / hang out with / when it comes to...),网站里没有集中复习的地方。",
+        "解决方案:新增「句式」页——<b>一个句式配三个例句</b>,覆盖前六课全部高频表达,每个例句都能点读。",
+        "Mike:网站是永久交付的,以后学的内容都放这里,不丢失;有需求尽管提。",
+      ]},
+
+      { h: "课后作业", type: "homework", text: "1) 跟读 Taylor Swift 演讲段(四遍法:先练最快速度,再带感情);2) 用三步法练『当一天 leader』话题:轮播提示→全部提示→脱稿;3) 每天从「句式」页挑 2-3 个句式,各造一个自己的句子;4) 继续每天 30 分钟 YouTube。" },
+    ]
+  },
 // ★★★ 新课程粘贴在这一行的上方 ★★★
 ];
 
@@ -653,6 +729,28 @@ const WORDS = [
   { w:"outfit", p:"/ˈaʊtfɪt/", m:"n. 穿搭;全套服装", e:"Her outfits are always stylish.", c:"她的穿搭一直很时髦。" },
   { w:"optimistic", p:"/ˌɒptɪˈmɪstɪk/", m:"adj. 乐观的(≈ positive)", e:"She is always so optimistic.", c:"她一直都很乐观。" },
   { w:"marry", p:"/ˈmæri/", m:"v. 与……结婚(直接接人,⚠ 不加 with)", e:"She married a rich man.", c:"她嫁给了一个有钱人。" },
+  { w:"scratch", p:"/skrætʃ/", m:"v. 抓;挠(scratched by a cat 被猫抓)", e:"I got scratched by a cat last week.", c:"我上周被猫抓了。" },
+  { w:"vaccine", p:"/ˈvæksiːn/", m:"n. 疫苗", e:"I went to the hospital for the vaccine.", c:"我去医院打了疫苗。" },
+  { w:"summary", p:"/ˈsʌməri/", m:"n. 总结;概要(make a summary)", e:"Let me make a summary of my year.", c:"我来总结一下这一年。" },
+  { w:"expect", p:"/ɪkˈspekt/", m:"v. 预料;期待(I didn't expect that...)", e:"I didn't expect to visit so many countries.", c:"我没想到能去这么多国家。" },
+  { w:"visa", p:"/ˈviːzə/", m:"n. 签证(UK visa 英国签证)", e:"I'm preparing for my UK visa.", c:"我在准备英国签证。" },
+  { w:"assign", p:"/əˈsaɪn/", m:"v. 分配(assign work to sb)", e:"I will assign the work to them.", c:"我会把工作分配给他们。" },
+  { w:"management", p:"/ˈmænɪdʒmənt/", m:"n. 管理(optimize the management 优化管理)", e:"We need to optimize the management.", c:"我们需要优化管理。" },
+  { w:"optimize", p:"/ˈɒptɪmaɪz/", m:"v. 优化(≈ improve)", e:"Let's optimize the rules.", c:"我们来优化一下规则。" },
+  { w:"award", p:"/əˈwɔːd/", m:"n. 奖项;奖赏(receive an award)", e:"She received the Artist of the Year award.", c:"她拿到了年度最佳艺人奖。" },
+  { w:"inspire", p:"/ɪnˈspaɪə(r)/", m:"v. 鼓舞;启发(be inspired by 受……启发)", e:"I was so inspired by her story.", c:"她的故事让我很受启发。" },
+  { w:"diligence", p:"/ˈdɪlɪdʒəns/", m:"n. 勤奋;用功(diligent adj.)", e:"I was inspired by her diligence.", c:"她的勤奋激励了我。" },
+  { w:"luxury", p:"/ˈlʌkʃəri/", m:"n. 奢侈;享受(have the luxury of doing 有幸做)", e:"I had the luxury of spending a month in Japan.", c:"我有幸在日本待了一个月。" },
+  { w:"craft", p:"/krɑːft/", m:"n. 技艺;手艺(work at / hone your craft)", e:"She spent years working at her craft.", c:"她花了多年磨练技艺。" },
+  { w:"trial and error", p:"/ˈtraɪəl ənd ˈerə(r)/", m:"n. 反复试错(through trial and error)", e:"I learned it through trial and error.", c:"我靠反复试错学会的。" },
+  { w:"ambitious", p:"/æmˈbɪʃəs/", m:"adj. 有抱负的;有野心的", e:"She is an ambitious young woman.", c:"她是个有抱负的年轻人。" },
+  { w:"feedback", p:"/ˈfiːdbæk/", m:"n. 反馈(immediate feedback 即时反馈)", e:"You get feedback for everything you post.", c:"你发什么都会收到反馈。" },
+  { w:"constantly", p:"/ˈkɒnstəntli/", m:"adv. 持续地;不停地", e:"We get feedback constantly.", c:"我们不停地收到反馈。" },
+  { w:"nurture", p:"/ˈnɜːtʃə(r)/", m:"v. 培育;培养(nurture your hobby)", e:"Nurture your hobby between you and your craft.", c:"在独处时培养你的爱好。" },
+  { w:"passion", p:"/ˈpæʃn/", m:"n. 热情;热爱", e:"Turn your hobby into a passion.", c:"把爱好变成热爱。" },
+  { w:"hone", p:"/həʊn/", m:"v. 磨练;精进(hone your craft)", e:"Give yourself time to hone your craft.", c:"给自己时间磨练技艺。" },
+  { w:"firm believer", p:"/fɜːm bɪˈliːvə(r)/", m:"n. 坚信者(I'm a firm believer that...)", e:"I'm a firm believer that practice makes perfect.", c:"我坚信熟能生巧。" },
+  { w:"internalize", p:"/ɪnˈtɜːnəlaɪz/", m:"v. 内化;吸收", e:"Anything you feed your mind, it will internalize.", c:"你喂给大脑的东西,都会被内化。" },
 // ★★★ 新单词粘贴在这一行的上方 ★★★
 ];
 
@@ -838,6 +936,8 @@ const TOPICS = [
   { t:"描述你的老板或一位同事(先用五感说外观)", type:"desc" },
   { t:"下班后该回工作消息吗?(批判性讨论五步法)", type:"pref" },
   { t:"描述一个你现在看法和小时候大不同的人", type:"story" },
+  { t:"如果突然多一天假期,你会怎么安排?(直接给答案,像中文聊天)", type:"pref" },
+  { t:"让你当一天团队负责人,你先改什么?(先抛问题再说方案)", type:"story" },
 ];
 
 function getStreak(){
@@ -1013,6 +1113,54 @@ function renderTrain(){
   drawCard();
 }
 
+/* ================= 句式中心(举一反三:一个句式三个例句) ================= */
+const PHRASES = [
+  { l:1, p:"it makes me feel + 感受", m:"让我感到……(万能感受句,收尾常用)",
+    ex:[["This picture makes me feel relaxed.","这张图让我放松。"],["Coffee makes me feel energized.","咖啡让我精力充沛。"],["She always makes me feel confident.","她总让我有信心。"]] },
+  { l:1, p:"look / smell / taste / feel + 形容词", m:"(看/闻/尝/摸)起来……(五感核心系动词)",
+    ex:[["The coffee smells so strong.","这咖啡闻起来很香浓。"],["The cup feels warm in my hands.","杯子捧在手里暖暖的。"],["It tastes sweet and a little bitter.","尝起来甜甜的,带点苦。"]] },
+  { l:2, p:"prefer A to B", m:"比起 B 更喜欢 A",
+    ex:[["I prefer reality shows to movies.","比起电影我更喜欢综艺。"],["I prefer tea to coffee in the evening.","晚上我比起咖啡更爱喝茶。"],["She prefers working alone to working in a team.","比起团队协作她更喜欢单干。"]] },
+  { l:2, p:"mainly because", m:"主要是因为(替换 because,不那么绝对)",
+    ex:[["I like it, mainly because it's so funny.","我喜欢它,主要是太好笑了。"],["We sell online, mainly because the cost is lower.","我们做线上,主要因为成本更低。"],["He made it, mainly because he never gave up.","他成功了,主要是从没放弃。"]] },
+  { l:2, p:"get addicted to doing", m:"对……上瘾(上头)",
+    ex:[["It's easy to get addicted to watching short videos.","刷短视频很容易上瘾。"],["I got addicted to learning English.","我学英语学上瘾了。"],["Don't get addicted to staying up late.","别熬夜上瘾。"]] },
+  { l:2, p:"it comes with", m:"(物)随身带着/附带有",
+    ex:[["It comes with me on every trip.","每次旅行我都带着它。"],["The phone comes with a free charger.","手机附赠充电器。"],["The job comes with a lot of pressure.","这份工作附带很大压力。"]] },
+  { l:3, p:"when it comes to", m:"当谈到;一说到……",
+    ex:[["Especially when it comes to data.","尤其是谈到数据的时候。"],["When it comes to travel, I never say no.","说到旅行,我从不拒绝。"],["He is the best when it comes to communication.","论沟通,他最厉害。"]] },
+  { l:3, p:"You know the feeling of...", m:"你知道那种……的感觉吗?(开场白钩子)",
+    ex:[["You know the feeling of having overtime till ten?","加班到十点的滋味你知道吗?"],["You know the feeling of getting a day off?","突然放一天假的感觉懂吧?"],["You know the feeling of waiting for a visa?","等签证的那种煎熬懂吧?"]] },
+  { l:3, p:"whether you like it or not", m:"不管你喜欢与否(万能让步句)",
+    ex:[["Whether you like it or not, you need to finish the job.","不管喜不喜欢,活都得干完。"],["Whether we like it or not, Monday is coming.","不管你愿不愿意,周一总会来。"],["Whether you like it or not, rules are rules.","不管喜不喜欢,规矩就是规矩。"]] },
+  { l:3, p:"That's why...", m:"这就是为什么……(叙事/介绍收尾)",
+    ex:[["That's why I like her so much.","这就是为什么我这么喜欢她。"],["That's why this trip is unforgettable.","所以这次旅行才这么难忘。"],["That's why we need to practice every day.","所以我们才要每天练习。"]] },
+  { l:4, p:"get in trouble", m:"遇到麻烦;出事",
+    ex:[["When I get in trouble, she always helps me.","我有麻烦时她总帮我。"],["The customer got in trouble with the delivery.","客户的交付出了问题。"],["I got in trouble with my boss yesterday.","我昨天挨老板批了。"]] },
+  { l:4, p:"give sb suggestions", m:"给某人建议",
+    ex:[["She always gives me good suggestions.","她总给我好建议。"],["Can you give me some suggestions?","能给我点建议吗?"],["My teacher gave me suggestions on my speech.","老师对我的演讲提了建议。"]] },
+  { l:4, p:"not...at all", m:"一点也不;完全不(加强语气)",
+    ex:[["She didn't criticize me at all.","她一点也没批评我。"],["I'm not tired at all.","我一点都不累。"],["The movie wasn't scary at all.","这电影一点也不吓人。"]] },
+  { l:5, p:"put yourself in someone's shoes", m:"换位思考",
+    ex:[["Put yourself in my shoes.","你站在我的角度想想。"],["Put yourself in the customer's shoes.","站在客户的角度想想。"],["If you put yourself in her shoes, you'll understand.","换位思考你就懂了。"]] },
+  { l:5, p:"it depends on", m:"看情况;取决于",
+    ex:[["It depends on the situation.","要看情况。"],["It depends on the weather.","取决于天气。"],["It depends on how much time I have.","取决于我有多少时间。"]] },
+  { l:5, p:"Overall, I'd say...", m:"总的来说,我认为……(讨论收尾)",
+    ex:[["Overall, I'd say it was a great year.","总的来说,这是很棒的一年。"],["Overall, I'd say we should reply faster.","总体我觉得我们该回快点。"],["Overall, I'd say practice matters most.","总的来说,练习最重要。"]] },
+  { l:6, p:"come up with", m:"想出;提出(主意、办法)",
+    ex:[["We need to come up with more ideas.","我们得多想点主意。"],["She came up with a good solution.","她想出了好办法。"],["I can't come up with a good opening line.","我想不出好开场白。"]] },
+  { l:6, p:"make (full) use of", m:"充分利用",
+    ex:[["I will make full use of the day off.","我会充分利用这一天假。"],["Make good use of your spare time.","好好利用空闲时间。"],["We should make use of every chance to speak.","要利用每个开口的机会。"]] },
+  { l:6, p:"hang out with", m:"和……一起闲逛、出去玩",
+    ex:[["I hung out with my friends on the weekend.","周末我和朋友出去逛了。"],["Let's hang out after work.","下班后一起出去玩。"],["She likes hanging out with her dog.","她喜欢带狗遛弯。"]] },
+  { l:6, p:"more than anything in the world", m:"比什么都……(表达『最喜欢』)",
+    ex:[["I love traveling more than anything in the world.","旅行是我的最爱。"],["She loves her work more than anything.","她最爱她的工作。"],["I love coffee more than anything in the world.","咖啡是我的最爱。"]] },
+  { l:6, p:"have the luxury of doing", m:"有幸/有条件做……(珍惜机会的语气)",
+    ex:[["I had the luxury of spending a month in Japan.","我有幸在日本待了一个月。"],["Kids have the luxury of making mistakes.","孩子有幸可以随便犯错。"],["We have the luxury of time — use it well.","我们有时间这个优势,好好用。"]] },
+  { l:6, p:"through trial and error", m:"通过反复试错",
+    ex:[["I learned English through trial and error.","我靠反复试错学英语。"],["She found the best way through trial and error.","她试错试出了最好的方法。"],["Mistakes are part of trial and error.","犯错是试错的一部分。"]] },
+];
+
 function renderModels(){
   let html =
     '<a class="backlink" href="#/" target="_self">← 返回课程列表</a>' +
@@ -1037,6 +1185,33 @@ function renderModels(){
     });
   });
   html += '<div style="text-align:center;color:var(--sub);font-size:13px;margin-top:8px">共 ' + count + ' 篇 · 新课文会随课程自动追加到这里</div>';
+  app.innerHTML = html;
+}
+
+function renderPhrases(){
+  let html =
+    '<a class="backlink" href="#/" target="_self">← 返回课程列表</a>' +
+    '<div class="sec-title" style="margin-top:0">句式中心(举一反三)</div>' +
+    '<div style="font-size:13.5px;color:var(--sub);margin:-6px 0 16px">一个句式配三个例句:先点 🔊 跟读例句,再挑一句换成你自己的内容说一遍。</div>';
+  let count = 0;
+  LESSONS.forEach(function(l){
+    const list = PHRASES.filter(function(x){ return x.l === l.id; });
+    if(!list.length){ return; }
+    const idx = l.title.indexOf('：');
+    const shortT = idx > 0 ? l.title.slice(0, idx) : l.title;
+    html += '<div class="msec">' + shortT + '</div>';
+    list.forEach(function(x){
+      count++;
+      html += '<div class="mcard">' +
+        '<div class="pxhead">' + sayBtn(x.p).replace('class="say"', 'class="say big"') +
+        '<span class="px">' + x.p + '</span><span class="pxm">' + x.m + '</span></div>';
+      x.ex.forEach(function(e){
+        html += '<div class="pex">' + sayBtn(e[0]) + '<span class="pen">' + e[0] + '</span><span class="pcn">' + e[1] + '</span></div>';
+      });
+      html += '</div>';
+    });
+  });
+  html += '<div style="text-align:center;color:var(--sub);font-size:13px;margin-top:8px">共 ' + count + ' 个句式 · 新课文的高频表达会自动追加</div>';
   app.innerHTML = html;
 }
 
@@ -1075,6 +1250,7 @@ function route(){
   if(m){ renderLesson(parseInt(m[1], 10)); document.querySelector('[data-nav="home"]').classList.add("on"); }
   else if(h.indexOf("#/train") === 0){ renderTrain(); document.querySelector('[data-nav="train"]').classList.add("on"); }
   else if(h.indexOf("#/models") === 0){ renderModels(); document.querySelector('[data-nav="models"]').classList.add("on"); }
+  else if(h.indexOf("#/phrases") === 0){ renderPhrases(); document.querySelector('[data-nav="phrases"]').classList.add("on"); }
   else if(h.indexOf("#/vocab") === 0){ renderVocab(); document.querySelector('[data-nav="vocab"]').classList.add("on"); }
   else if(h.indexOf("#/settings") === 0){ renderSettings(); document.querySelector('[data-nav="settings"]').classList.add("on"); }
   else { renderHome(); document.querySelector('[data-nav="home"]').classList.add("on"); }
