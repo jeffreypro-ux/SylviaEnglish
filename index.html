@@ -233,6 +233,24 @@ main{max-width:640px}
 .ga-phon{color:var(--sub);font-size:14px;margin:4px 0}
 .ga-mean{font-size:13.5px;color:var(--sub);margin-top:8px}
 
+/* 记单词(Dara 式) */
+.wnote{font-size:12.5px;color:var(--orange);font-weight:700;margin:-4px 0 10px}
+.whints{margin-top:12px;text-align:left;width:100%;max-width:360px}
+.whint{padding:7px 2px;border-top:1px dashed var(--line);font-size:13px}
+.whint:first-child{border-top:none}
+.whint-en{color:var(--purple);font-weight:700;margin-right:8px}
+.whint-cn{color:var(--sub)}
+.lvb{font-size:11px;font-weight:700;padding:1px 8px;border-radius:99px;margin-left:4px;vertical-align:1px}
+.lvb-new{background:#eeeef5;color:var(--sub)}
+.lvb-bad{background:#ffe9e9;color:#d05555}
+.lvb-mid{background:var(--purple-light);color:var(--purple)}
+.lvb-good{background:#e6f4ec;color:var(--green)}
+.wrow{background:rgba(255,255,255,.92);border:1px solid var(--line);border-radius:14px;padding:10px 14px;margin-bottom:8px}
+.wrow-main{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:800}
+.wrow-sub{font-size:12px;color:var(--sub);margin-top:2px}
+.daydot{display:inline-flex;width:26px;height:26px;border-radius:50%;align-items:center;justify-content:center;background:#fff;color:var(--sub);margin-right:4px;font-size:13px;box-shadow:var(--shadow)}
+.daydot.on{background:var(--purple);color:#fff}
+
 @media(max-width:640px){
   main{padding:16px 14px 90px}
   .nav{padding:4px}
@@ -256,7 +274,8 @@ main{max-width:640px}
   <div class="nav">
     <a class="logo" href="#/" target="_self"><span class="mark">S</span>Sylvia 英语复习站</a>
     <a class="nl" href="#/" target="_self" data-nav="home">课程</a>
-    <a class="nl" href="#/vocabulary" target="_self" data-nav="vocab">生词本</a>
+    <a class="nl" href="#/memory" target="_self" data-nav="memory">记单词</a>
+    <a class="nl" href="#/words" target="_self" data-nav="words">进度</a>
     <a class="nl" href="#/train" target="_self" data-nav="train">训练</a>
     <a class="nl" href="#/models" target="_self" data-nav="models">范文</a>
     <a class="nl" href="#/phrases" target="_self" data-nav="phrases">句式</a>
@@ -937,7 +956,7 @@ function lessonWordsHTML(l){
         '<div class="lwmean">' + w.m + '</div>' +
       '</div>';
     }).join('') + '</div>' +
-    '<div style="margin-top:12px;font-size:13px;color:var(--sub)">例句与测验 → <a href="#/vocabulary" target="_self">生词本</a> · <a href="#/train" target="_self">训练室</a></div></div>';
+    '<div style="margin-top:12px;font-size:13px;color:var(--sub)">例句与全部单词 → <a href="#/words" target="_self">进度</a> · <a href="#/train" target="_self">训练室</a></div></div>';
 }
 
 function renderLesson(id){
@@ -967,16 +986,7 @@ function renderLesson(id){
     '<div class="sum">' + l.summary + '</div></div>' +
     sections +
     lessonWordsHTML(l) +
-    '<div style="text-align:center;margin-top:26px"><a class="btn" href="#/vocabulary" target="_self">去生词本复习全部 →</a></div>';
-}
-
-function vcardHTML(w, adv){
-  return '<div class="vcard' + (adv ? ' adv' : '') + '">' +
-    (adv ? '<span class="advflag">口语副词</span>' : '') +
-    '<div class="vtop"><span class="vword">' + w.w + '</span>' + sayBtn(w.w).replace('class="say"','class="say big"') + '<span class="vphon">' + w.p + '</span></div>' +
-    '<div class="vmean">' + w.m + '</div>' +
-    '<div class="vex">' + sayBtn(w.e) + '<span class="en">' + w.e + '</span><span class="cn">' + w.c + '</span></div>' +
-  '</div>';
+    '<div style="text-align:center;margin-top:26px"><a class="btn" href="#/memory" target="_self">去记单词 →</a></div>';
 }
 
 function posOf(m){
@@ -986,40 +996,6 @@ function posOf(m){
   if(/^v\./.test(m) || /^n\.\/v\./.test(m)) return '动词';
   if(/^n\./.test(m)) return '名词';
   return '短语';
-}
-
-function renderVocab(){
-  app.innerHTML =
-    '<a class="backlink" href="#/" target="_self">← 返回课程列表</a>' +
-    '<div class="sec-title" style="margin-top:0">生词本(' + WORDS.length + ' 个,按词性分类)</div>' +
-    '<div class="toolbar"><input class="search" id="vsearch" placeholder="输入英文或中文,过滤生词…"></div>' +
-    '<div id="posArea"></div>' +
-    '<div class="vsec">' +
-      '<div class="sec-title">常用口语副词(' + ADVERBS.length + ' 个)</div>' +
-      '<div class="vsec-note">口语里加上副词,描述更细致、语气更自然。</div>' +
-      '<div class="vgrid" id="agrid"></div>' +
-    '</div>';
-
-  const GROUPS = ['动词','名词','形容词','副词','短语'];
-  function draw(kw){
-    kw = (kw || "").trim().toLowerCase();
-    const match = function(w){ return !kw || w.w.toLowerCase().includes(kw) || w.m.toLowerCase().includes(kw) || w.c.includes(kw); };
-    let html = '';
-    let stat = [];
-    GROUPS.forEach(function(g){
-      const list = WORDS.filter(function(w){ return posOf(w.m) === g && match(w); });
-      if(!list.length){ return; }
-      stat.push(g + ' ' + list.length);
-      html += '<div class="msec">' + g + '(' + list.length + ')</div>' +
-              '<div class="vgrid">' + list.map(function(w){ return vcardHTML(w, false); }).join('') + '</div>';
-    });
-    if(!html){ html = '<div class="empty">没有匹配的生词</div>'; }
-    document.getElementById("posArea").innerHTML = html;
-    const list2 = ADVERBS.filter(match);
-    document.getElementById("agrid").innerHTML = list2.map(function(w){ return vcardHTML(w, true); }).join('') || '<div class="empty">没有匹配的副词</div>';
-  }
-  draw("");
-  document.getElementById("vsearch").addEventListener("input", function(e){ draw(e.target.value); });
 }
 
 /* ================= 训练室 ================= */
@@ -1401,6 +1377,225 @@ function renderPhrases(){
   app.innerHTML = html;
 }
 
+/* ================= 记单词 · Dara 式每日记忆(3 秒回忆 + 间隔重复) ================= */
+const WORDKEY = "sylviaWordsV1";
+const LEVEL_DUE = [1, 3, 7, 15, 30];
+let wmem = { cards: {}, days: {} };
+try{ const saved = JSON.parse(localStorage.getItem(WORDKEY) || "null"); if(saved && saved.cards && saved.days){ wmem = saved; } }catch(e){}
+function wsave(){ try{ localStorage.setItem(WORDKEY, JSON.stringify(wmem)); }catch(e){} }
+function addDays(n){ const d = new Date(); d.setDate(d.getDate() + n); return todayStrOff(d); }
+function todayStrOff(d){ return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0"); }
+function cleanMeanM(m){ return (m || "").replace(/^(n\.|v\.|adj\.|adv\.|phr\.|conj\.|pron\.|prep\.)\s*/, "").replace(/\(.*?\)/g, "").trim(); }
+
+/* 单词自动升级为 Dara 式数据:词块 / 注意 / 提示 / 例句 */
+function enrich(w){
+  const m = w.m || "";
+  const posM = m.match(/^(n\.|v\.|adj\.|adv\.|phr\.|conj\.|pron\.|prep\.)/);
+  const parM = m.match(/\(([^()]*)\)/);
+  let chunk = "", note = "";
+  if(parM){
+    const t = parM[1];
+    const cjkIdx = t.search(/[\u4e00-\u9fff]/);
+    if(cjkIdx >= 0){ chunk = t.slice(0, cjkIdx).trim(); note = t.slice(cjkIdx).trim(); }
+    else { chunk = t.trim(); }
+  }
+  if(m.indexOf("⚠") >= 0 && !note){ note = m.slice(m.indexOf("⚠")).trim(); }
+  const head = (w.e || "").split(" ").slice(0, 4).join(" ");
+  const hints = [];
+  if(chunk){ hints.push({ en: chunk, cn: "词块提示:注意固定搭配与介词。" }); }
+  if(head){ hints.push({ en: head + "…", cn: "句子起头:先说这一部分,再补你的内容。" }); }
+  return { l: w.l || 0, w: w.w, p: w.p, m: w.m, e: w.e, c: w.c, em: w.c, pos: posM ? posM[1] : "", chunk: chunk, related: "", note: note, hints: hints };
+}
+const MEMPOOL = WORDS.map(enrich).concat(ADVERBS.map(enrich));
+
+/* 老师可按日期布置任务(留空则按记忆规则自动选词) */
+const ASSIGNMENTS = [];
+let assignmentId = "";
+function activeAssignment(){
+  if(assignmentId === "default"){ return null; }
+  return ASSIGNMENTS.find(function(a){ return a.id === assignmentId; }) || ASSIGNMENTS.filter(function(a){ return a.date <= todayStr(); }).at(-1) || null;
+}
+function dailyOffset(){ const d = new Date(); return (d.getFullYear()*372 + d.getMonth()*31 + d.getDate()) % Math.max(MEMPOOL.length, 1); }
+function dueWords(){
+  const assignment = activeAssignment();
+  if(assignment){ return assignment.words.map(function(w, i){ return Object.assign({}, enrich(w), { index: i }); }); }
+  const today = todayStr();
+  return MEMPOOL.map(function(w, i){ return Object.assign({}, w, { index: i, record: wmem.cards[w.w] }); })
+    .sort(function(a, b){
+      const rank = function(x){ return x.record ? (x.record.due <= today ? (x.record.level === 0 ? 0 : 1) : 3) : 2; };
+      const rot = function(x){ return (((x.index - dailyOffset()) % MEMPOOL.length) + MEMPOOL.length) % MEMPOOL.length; };
+      return rank(a) - rank(b) || (a.record ? a.record.due : "").localeCompare(b.record ? b.record.due : "") || (rot(a) - rot(b));
+    }).slice(0, 5);
+}
+function levelBadge(rec){
+  if(!rec){ return '<span class="lvb lvb-new">新</span>'; }
+  if(rec.level === 0){ return '<span class="lvb lvb-bad">生疏</span>'; }
+  if(rec.level <= 2){ return '<span class="lvb lvb-mid">熟悉</span>'; }
+  return '<span class="lvb lvb-good">掌握</span>';
+}
+
+function renderMemory(){
+  const today = todayStr();
+  const list = dueWords();
+  let idx = 0, ok = 0, no = 0, cur = null, iv = null, t = 3;
+  const doneToday = wmem.days[today] && wmem.days[today].done;
+
+  app.innerHTML =
+    '<a class="backlink" href="#/" target="_self">← 返回课程列表</a>' +
+    '<div class="sec-title" style="margin-top:0">记单词 · 每天 5 个</div>' +
+    '<div class="streakbar"><span>🧠</span><span id="memStat">今日 0/' + list.length + ' · 记得 0 · 忘了 0</span></div>' +
+    '<div id="memBody"></div>';
+  const body = document.getElementById("memBody");
+  function stat(){ document.getElementById("memStat").textContent = "今日 " + Math.min(idx, list.length) + "/" + list.length + " · 记得 " + ok + " · 忘了 " + no; }
+  function stopIv(){ if(iv){ clearInterval(iv); iv = null; } }
+
+  function showQuestion(){
+    stopIv();
+    cur = list[idx];
+    body.innerHTML =
+      '<div class="gcard"><div class="gface">' +
+        '<div style="font-size:12.5px;color:var(--sub);margin-bottom:10px">第 ' + (idx + 1) + ' 个 / 共 ' + list.length + ' 个</div>' +
+        '<div class="gq-mean" style="font-size:25px">' + cleanMeanM(cur.m) + '</div>' +
+        (cur.note ? '<div class="wnote">⚠️ ' + cur.note + '</div>' : '') +
+        '<div class="gq-sub">看中文,3 秒内想出对应的英文!</div>' +
+        '<div class="gbar"><div class="gbar-in" id="mbar"></div></div>' +
+      '</div></div>' +
+      '<div class="btnrow"><button class="btn" id="mShow">👀 想好了,看答案</button></div>';
+    document.getElementById("mShow").addEventListener("click", showAnswer);
+    stat();
+    t = 3;
+    iv = setInterval(function(){
+      t -= 0.05;
+      const bar = document.getElementById("mbar");
+      if(bar){ bar.style.width = Math.max(t / 3 * 100, 0) + "%"; }
+      if(t <= 0){ showAnswer(); }
+    }, 50);
+  }
+
+  function showAnswer(){
+    stopIv();
+    const hintsHtml = cur.hints.map(function(h){
+      return '<div class="whint"><span class="whint-en">' + h.en + '</span><span class="whint-cn">' + h.cn + '</span></div>';
+    }).join('');
+    body.innerHTML =
+      '<div class="gcard"><div class="gface">' +
+        '<div class="ga-word">' + cur.w + '</div>' +
+        '<div class="ga-phon">' + cur.p + (cur.pos ? ' · ' + cur.pos : '') + '</div>' +
+        '<div>' + sayBtn(cur.w) + '</div>' +
+        '<div class="ga-mean">' + cur.m + '</div>' +
+        (hintsHtml ? '<div class="whints">' + hintsHtml + '</div>' : '') +
+        '<div class="vex" style="text-align:left;margin-top:12px">' + sayBtn(cur.e) + '<span class="en">' + cur.e + '</span><span class="cn">' + cur.c + '</span></div>' +
+      '</div></div>' +
+      '<div class="btnrow">' +
+        '<button class="btn" id="mOk">✅ 记得</button>' +
+        '<button class="btn gray" id="mNo">❌ 忘了</button>' +
+      '</div>';
+    speak(cur.w);
+    document.getElementById("mOk").addEventListener("click", function(){ grade(true); });
+    document.getElementById("mNo").addEventListener("click", function(){ grade(false); });
+  }
+
+  function grade(knew){
+    const rec = wmem.cards[cur.w] || { level: 0, due: today };
+    if(knew){ ok++; rec.level = Math.min(rec.level + 1, 4); rec.due = addDays(LEVEL_DUE[rec.level]); }
+    else { no++; rec.level = 0; rec.due = addDays(1); }
+    wmem.cards[cur.w] = rec;
+    wsave();
+    idx++;
+    stat();
+    if(idx >= list.length){ showTranslate(); } else { showQuestion(); }
+  }
+
+  function showTranslate(){
+    const picks = list.slice(0, 2);
+    let h = '<div class="msec">口译小练:看中文说英文(2 句)</div>';
+    picks.forEach(function(w, i){
+      h += '<div class="tcard" style="margin-bottom:14px">' +
+        '<div class="pex" style="border-top:none"><span class="pcn" style="flex:none">中文</span><span class="pen">' + w.c + '</span></div>' +
+        '<div class="btnrow" style="justify-content:flex-start;margin-top:6px">' +
+          '<button class="chip" id="trB' + i + '">👀 显示答案</button>' + sayBtn(w.e).replace('class="say"', 'class="chip"') +
+        '</div>' +
+        '<div id="trA' + i + '" style="display:none;margin-top:10px;font-size:15px;color:var(--purple);font-weight:700">' + w.e + '</div>' +
+      '</div>';
+    });
+    h += '<div class="btnrow"><button class="btn" id="mDone">✅ 完成今日任务</button></div>';
+    body.innerHTML = h;
+    picks.forEach(function(w, i){
+      document.getElementById("trB" + i).addEventListener("click", function(){
+        document.getElementById("trA" + i).style.display = "";
+        speak(w.e);
+      });
+    });
+    document.getElementById("mDone").addEventListener("click", finish);
+  }
+
+  function finish(){
+    wmem.days[today] = { done: true, ok: ok, no: no };
+    wsave();
+    body.innerHTML = '<div class="gcard"><div class="gface"><div style="font-size:44px">🎉</div>' +
+      '<div class="gq-mean">今日记单词完成!</div>' +
+      '<div class="ga-mean">记得 ' + ok + ' 个 · 忘了 ' + no + ' 个<br>忘了的词明天还会来,记得的间隔 1→3→7→15→30 天。</div>' +
+      '<div class="btnrow"><a class="btn" href="#/words" target="_self">📊 去看进度</a><button class="btn gray" id="mAgain">🔁 再练一轮</button></div></div></div>';
+    document.getElementById("mAgain").addEventListener("click", function(){ idx = 0; ok = 0; no = 0; showQuestion(); });
+  }
+
+  if(doneToday){
+    body.innerHTML = '<div class="gcard"><div class="gface"><div style="font-size:44px">✅</div>' +
+      '<div class="gq-mean">今天的 ' + list.length + ' 个词已经练完</div>' +
+      '<div class="ga-mean">记得 ' + (wmem.days[today].ok || 0) + ' 个 · 忘了 ' + (wmem.days[today].no || 0) + ' 个,明天见!</div>' +
+      '<div class="btnrow"><button class="btn" id="mStart">🔁 再练一轮</button><a class="btn gray" href="#/words" target="_self">📊 进度</a></div></div></div>';
+    document.getElementById("mStart").addEventListener("click", function(){ idx = 0; ok = 0; no = 0; showQuestion(); });
+  } else {
+    showQuestion();
+  }
+}
+
+function renderWords(){
+  const today = todayStr();
+  const seen = Object.keys(wmem.cards).length;
+  const mastered = Object.values(wmem.cards).filter(function(r){ return r.level >= 3; }).length;
+  const dueN = Object.values(wmem.cards).filter(function(r){ return r.due <= today; }).length;
+  let dots = "";
+  for(let i = 6; i >= 0; i--){
+    const d = addDays(-i);
+    const done = wmem.days[d] && wmem.days[d].done;
+    dots += '<span class="daydot' + (done ? " on" : "") + '" title="' + d + '">' + (done ? "✓" : "·") + '</span>';
+  }
+  app.innerHTML =
+    '<a class="backlink" href="#/" target="_self">← 返回课程列表</a>' +
+    '<div class="sec-title" style="margin-top:0">单词进度</div>' +
+    '<div class="stats" style="margin-bottom:4px">' +
+      '<div class="stat"><b>' + MEMPOOL.length + '</b>总词数</div>' +
+      '<div class="stat"><b>' + seen + '</b>已学</div>' +
+      '<div class="stat"><b>' + mastered + '</b>已掌握</div>' +
+      '<div class="stat"><b>' + dueN + '</b>待复习</div>' +
+    '</div>' +
+    '<div class="streakbar" style="margin-top:14px"><span>📅</span><span>最近 7 天 ' + dots + '</span></div>' +
+    '<div class="toolbar" style="margin-top:14px"><input class="search" id="wsearch" placeholder="输入英文或中文,过滤单词…"></div>' +
+    '<div id="wlist"></div>';
+
+  const GROUPS = ["动词", "名词", "形容词", "副词", "短语"];
+  function draw(kw){
+    kw = (kw || "").trim().toLowerCase();
+    const match = function(w){ return !kw || w.w.toLowerCase().includes(kw) || w.m.toLowerCase().includes(kw) || w.c.includes(kw); };
+    let h = "";
+    GROUPS.forEach(function(g){
+      const list = MEMPOOL.filter(function(w){ return posOf(w.m) === g && match(w); });
+      if(!list.length){ return; }
+      h += '<div class="msec">' + g + '(' + list.length + ')</div>';
+      h += list.map(function(w){
+        return '<div class="wrow">' +
+          '<div class="wrow-main"><span>' + w.w + '</span>' + sayBtn(w.w) + levelBadge(wmem.cards[w.w]) + '</div>' +
+          '<div class="wrow-sub">' + w.p + ' · ' + w.m + '</div>' +
+        '</div>';
+      }).join('');
+    });
+    document.getElementById("wlist").innerHTML = h || '<div class="empty">没有匹配的单词</div>';
+  }
+  draw("");
+  document.getElementById("wsearch").addEventListener("input", function(e){ draw(e.target.value); });
+}
+
 function renderSettings(){
   const options = VOICES.map(function(v){
     const mark = FEMALE_RE.test(v.name) ? " 💃" : "";
@@ -1437,7 +1632,8 @@ function route(){
   else if(h.indexOf("#/train") === 0){ renderTrain(); document.querySelector('[data-nav="train"]').classList.add("on"); }
   else if(h.indexOf("#/models") === 0){ renderModels(); document.querySelector('[data-nav="models"]').classList.add("on"); }
   else if(h.indexOf("#/phrases") === 0){ renderPhrases(); document.querySelector('[data-nav="phrases"]').classList.add("on"); }
-  else if(h.indexOf("#/vocab") === 0){ renderVocab(); document.querySelector('[data-nav="vocab"]').classList.add("on"); }
+  else if(h.indexOf("#/memory") === 0){ renderMemory(); document.querySelector('[data-nav="memory"]').classList.add("on"); }
+  else if(h.indexOf("#/words") === 0 || h.indexOf("#/vocab") === 0){ renderWords(); document.querySelector('[data-nav="words"]').classList.add("on"); }
   else if(h.indexOf("#/settings") === 0){ renderSettings(); document.querySelector('[data-nav="settings"]').classList.add("on"); }
   else { renderHome(); document.querySelector('[data-nav="home"]').classList.add("on"); }
   window.scrollTo(0, 0);
